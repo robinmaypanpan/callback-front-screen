@@ -1,0 +1,30 @@
+import QtQuick 2.6
+import "dots.js" as Dots
+
+// a disk directory.
+Panel {
+    id: p
+    color: screenBlue
+    DotText { x: 4; y: 5; color: p.lightBlue; text: "LOAD\"$\",8" }
+    Rectangle { x: 20; y: 19; width: 108; height: 10; color: p.lightBlue }
+    DotText { x: 4; y: 20; color: p.lightBlue; text: "0" }
+    DotText { x: 22; y: 20; color: p.screenBlue; text: "\"" + p.date + "\"" }
+    DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 36; color: "white"; dotW: 3; dotH: p.hasText ? 2 : 4; text: p.time }
+    Item {
+        visible: !p.hasText
+        DotText { x: 4; y: 82; color: p.lightBlue; text: p.battery + "  \"BATTERY\"" }
+        DotText { x: 4; y: 94; color: p.lightBlue; text: p.bars + "   \"SIGNAL\"" }
+        DotText { x: 4; y: 106; color: p.lightBlue; text: "0   \"ALERTS\"" }
+        DotText { x: 108; y: 126; color: p.lightBlue; text: p.ampm }
+        DotText { x: 4; y: 126; color: p.lightBlue; text: "READY." }
+        Rectangle { x: 4; y: 137; width: 8; height: 8; color: p.lightBlue; visible: p.cursorOn }
+    }
+    Item {
+        visible: p.hasText
+        DotText { x: 4; y: 62; color: "#f5c000"; text: p.texts + " \"" + p.sender.slice(0, 7) + "\" NEW" }
+        DotText { x: 4; y: 76; color: "white"; text: Dots.wrap(p.message, 15, 6) }
+        DotText { x: 108; y: 142; color: p.lightBlue; text: p.ampm }
+        DotText { x: 4; y: 142; color: p.lightBlue; text: "READY." }
+        Rectangle { x: 54; y: 142; width: 8; height: 8; color: p.lightBlue; visible: p.cursorOn }
+    }
+}

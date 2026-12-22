@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Front Screen
+Exec=sailfish-qml harbour-frontscreen
+Icon=harbour-frontscreen
+
+[X-Sailjail]
+Permissions=
+OrganizationName=callbackapps
+ApplicationName=frontscreen
