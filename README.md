@@ -39,7 +39,6 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 
 **Use this at your own risk.** This is an unofficial app, provided as is, with no warranty of any kind. You are responsible for what you do with your phone.
 
-- **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
 - **People near you can read your messages.** The front screen shows who a message is from and what it says. Under **Notifications** you can choose **Sender only** or **No details**. In the phone's privacy mode it only says "New text" or "New alert". They can also see what you are playing; you can turn that off.
 
