@@ -8,12 +8,13 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 - Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Moving stripes and a blinking cursor, if you want them
+- Your choice of 12-hour or 24-hour time, `9:12` or `09:12`, and `22 DEC` or `DEC 22`
 - Preview everything before you save it
 - Go back to Commodore's original screen at any time
 
 It is one file. There is no PC program, and nothing to connect.
 
-**[Download the Front Screen app](https://github.com/robinmaypanpan/callback-front-screen/raw/main/download/harbour-frontscreen-0.3-1.noarch.rpm)** (version 0.3, for the phone)
+**[Download the Front Screen app](https://github.com/robinmaypanpan/callback-front-screen/raw/main/download/harbour-frontscreen-0.5-1.noarch.rpm)** (version 0.5, for the phone)
 
 ## See it in action
 
@@ -32,7 +33,7 @@ These pictures are drawn on a PC from the app's own files, with colors adjusted 
 - **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
 - **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert".
-- **Before you uninstall it**, choose **Commodore's original** in the app and save. Otherwise the phone looks for a screen that is no longer there.
+- **Version 0.5 is still being tested on the phone.** New in it: the clock and date choices, and going back to Commodore's screen when you uninstall.
 
 ## Install it
 
@@ -53,14 +54,19 @@ Developer mode and SSH are not needed.
 |---|---|
 | Style | Rainbow, Commodore blue, Start-up, Disk directory, Commodore's original |
 | Incoming calls | Tape loading, Rolling bars, Still |
+| Clock | Same as phone, 12-hour, 24-hour |
+| Leading zero | Show, Hide |
+| Date | 22 DEC, DEC 22 |
 | Stripes | Still, Moving |
 | Cursor | Blinking, Steady |
+
+To remove the app, uninstall it as usual. If one of its screens is in use, the phone goes back to Commodore's original.
 
 After updating the app, restart the phone. It keeps the old version of a screen in memory until then.
 
 ## What it does to the phone
 
-It does not use root or change any system files. It changes one user setting, so that the phone shows this app's screen instead of its own:
+While you use it, it does not use root or change any system files. It changes one user setting, so that the phone shows this app's screen instead of its own:
 
     /desktop/lipstick-jolla-home/aux_display_view
 
@@ -68,7 +74,7 @@ Your choices, and which notifications you have already seen, are kept under `/ap
 
 The animations only run while the front screen is lit or a call is ringing, to spare the battery.
 
-If you uninstalled the app without switching back, install it again and choose **Commodore's original**. Or, with developer mode on, log in over SSH as `defaultuser` and run:
+Uninstalling puts that setting back. If the front screen is ever blank, install the app again, choose **Commodore's original** and save. Or, with developer mode on, log in over SSH as `defaultuser` and run:
 
     dconf reset /desktop/lipstick-jolla-home/aux_display_view
 

@@ -5,6 +5,7 @@ import org.nemomobile.systemsettings 1.0
 import QOfono 0.2
 import Sailfish.Policy 1.0
 import Sailfish.Telephony 1.0
+import "when.js" as When
 
 // The front screen. The home screen loads this file and sets lit, ringing,
 // callerNumber and callerName; the style comes from a dconf key, live.
@@ -20,10 +21,8 @@ Rectangle {
     readonly property var styles: ({ blue: "StyleBlue.qml", badge: "StyleBadge.qml", ready: "StyleReady.qml", directory: "StyleDirectory.qml" })
     readonly property var feed: feedLoader.status === Loader.Ready ? feedLoader.item : null
     readonly property bool privacy: AccessPolicy.privacyModeActive
-    readonly property bool twelveHour: timeFormat.value === "12"
+    readonly property bool twelveHour: When.twelve(hours.value, timeFormat.value)
     readonly property date now: clock.time
-
-    function two(n) { return (n < 10 ? "0" : "") + n }
 
     width: 128
     height: 160
@@ -33,6 +32,9 @@ Rectangle {
     ConfigurationValue { id: calls; key: root.keys + "calls"; defaultValue: "loading" }
     ConfigurationValue { id: cursor; key: root.keys + "cursor"; defaultValue: "on" }
     ConfigurationValue { id: stripes; key: root.keys + "stripes"; defaultValue: "still" }
+    ConfigurationValue { id: hours; key: root.keys + "hours"; defaultValue: "phone" }
+    ConfigurationValue { id: zero; key: root.keys + "zero"; defaultValue: "" }
+    ConfigurationValue { id: dateOrder; key: root.keys + "date"; defaultValue: "day" }
     ConfigurationValue { id: timeFormat; key: "/sailfish/i18n/lc_timeformat24h"; defaultValue: "24" }
     // Off while unlit, so lighting the display reads the time afresh.
     WallClock { id: clock; enabled: root.lit; updateFrequency: WallClock.Minute }
@@ -52,15 +54,9 @@ Rectangle {
             p.lit = Qt.binding(function() { return root.lit && !root.ringing })
             p.blink = Qt.binding(function() { return cursor.value === "on" })
             p.flow = Qt.binding(function() { return stripes.value === "moving" })
-            p.time = Qt.binding(function() {
-                var h = root.now.getHours()
-                return (root.twelveHour ? h % 12 || 12 : root.two(h)) + ":" + root.two(root.now.getMinutes())
-            })
-            p.ampm = Qt.binding(function() { return !root.twelveHour ? "" : root.now.getHours() < 12 ? "AM" : "PM" })
-            p.date = Qt.binding(function() {
-                return ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][root.now.getDay()] + " " + root.two(root.now.getDate()) + " "
-                     + ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][root.now.getMonth()]
-            })
+            p.time = Qt.binding(function() { return When.time(root.now, root.twelveHour, zero.value) })
+            p.ampm = Qt.binding(function() { return When.ampm(root.now, root.twelveHour) })
+            p.date = Qt.binding(function() { return When.day(root.now, dateOrder.value) })
             p.battery = Qt.binding(function() { return Math.max(0, Math.min(100, batteryStatus.chargePercentage)) })
             p.bars = Qt.binding(function() {
                 return network.status === "registered" || network.status === "roaming" ? Math.floor((network.strength + 19) / 20) : 0

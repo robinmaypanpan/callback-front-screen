@@ -7,6 +7,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../lib/keys.js" as KeyMap
+import "../screens/when.js" as When
 import "../Strings.js" as Str
 
 Page {
@@ -14,7 +15,7 @@ Page {
     property int row: 0
     readonly property var conf: settings.item
     // What the previews show, and what the front screen has now.
-    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still" })
+    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", hours: "phone", zero: "hide", date: "day" })
     property var saved: draft
     readonly property string ours: String(Qt.resolvedUrl("../screens/AuxDisplay.qml")).replace(/^file:\/\//, "")
     readonly property string original: "/usr/share/feature-commodore/auxdisplay/AuxDisplay.qml"
@@ -31,21 +32,32 @@ Page {
         ]
         if (isOurs) out.push({ key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
               labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
+        if (isOurs) {
+            out.push({ key: "hours", name: Str.S.frontHours, values: ["phone", "12", "24"], labels: [Str.S.frontHoursPhone, Str.S.frontHours12, Str.S.frontHours24] })
+            out.push({ key: "zero", name: Str.S.frontZero, values: ["show", "hide"], labels: [Str.S.frontZeroShow, Str.S.frontZeroHide] })
+            out.push({ key: "date", name: Str.S.frontDate, values: ["day", "month"], labels: [Str.S.frontDateDay, Str.S.frontDateMonth] })
+        }
         if (hasStripes) out.push({ key: "stripes", name: Str.S.frontStripes, values: ["still", "moving"], labels: [Str.S.frontStripesStill, Str.S.frontStripesMoving] })
         if (hasCursor) out.push({ key: "cursor", name: Str.S.frontCursor, values: ["on", "off"], labels: [Str.S.frontCursorOn, Str.S.frontCursorOff] })
         return out
     }
     readonly property bool onCalls: rows[row] ? rows[row].key === "calls" : false
 
+    // A morning time, so that every choice shows.
+    readonly property date sample: new Date(2026, 11, 22, 9, 12)
+    readonly property bool twelve: When.twelve(draft.hours, conf ? conf.phoneHours : "24")
+
     function read() {
         var installed = /\/(harbour-frontscreen|callbackapps-front)\//.test(conf.view)
-        saved = { style: installed ? conf.style || "blue" : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes }
+        saved = { style: installed ? conf.style || "blue" : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes,
+                  hours: String(conf.hours), date: conf.date,
+                  zero: conf.zero || (When.twelve(String(conf.hours), conf.phoneHours) ? "hide" : "show") }
         draft = saved
     }
     function save() {
         if (!dirty) return
         for (var k in draft)
-            if (draft[k] !== saved[k] && !(k === "style" && !isOurs)) conf[k] = draft[k]
+            if (k !== "style" || isOurs) conf[k] = draft[k]
         conf.view = isOurs ? ours : original
         saved = draft
     }
@@ -81,71 +93,88 @@ Page {
         }
     }
 
-    SilicaFlickable {
-        anchors.fill: parent
-        contentHeight: column.height + Theme.paddingLarge
-        Column {
-            id: column
-            width: parent.width
-            PageHeader { title: Str.S.appName }
+    Column {
+        id: column
+        width: parent.width
+        PageHeader { title: Str.S.appName }
 
-            Row {
-                id: previews
-                visible: page.isOurs
-                // As big as fits, in half steps so that the dots stay even.
-                readonly property real zoom: Math.max(1, Math.floor((page.width - 3 * Theme.paddingLarge) / 128) / 2)
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: Theme.paddingLarge
-                Repeater {
-                    model: 2
+        Row {
+            id: previews
+            visible: page.isOurs
+            // As big as fits, in half steps so that the dots stay even.
+            readonly property real zoom: Math.max(1, Math.floor((page.width - 3 * Theme.paddingLarge) / 128) / 2)
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: Theme.paddingLarge
+            Repeater {
+                model: 2
+                Item {
+                    width: 128 * previews.zoom; height: 160 * previews.zoom
                     Item {
-                        width: 128 * previews.zoom; height: 160 * previews.zoom
-                        Item {
-                            width: 128; height: 160
-                            scale: previews.zoom; transformOrigin: Item.TopLeft
-                            clip: true
-                            Loader {
-                                id: design
-                                source: !page.isOurs ? "" : "../screens/Style" + page.look.charAt(0).toUpperCase() + page.look.slice(1) + ".qml"
-                                onLoaded: {
-                                    item.time = "9:12"; item.ampm = "AM"
-                                    if (index === 1) { item.texts = 1; item.sender = Str.S.frontSampleName; item.message = Str.S.frontSampleText }
-                                    item.lit = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
-                                    item.blink = Qt.binding(function () { return page.draft.cursor === "on" })
-                                    item.flow = Qt.binding(function () { return page.draft.stripes === "moving" })
-                                }
+                        width: 128; height: 160
+                        scale: previews.zoom; transformOrigin: Item.TopLeft
+                        clip: true
+                        Loader {
+                            id: design
+                            source: !page.isOurs ? "" : "../screens/Style" + page.look.charAt(0).toUpperCase() + page.look.slice(1) + ".qml"
+                            onLoaded: {
+                                item.time = Qt.binding(function () { return When.time(page.sample, page.twelve, page.draft.zero) })
+                                item.ampm = Qt.binding(function () { return When.ampm(page.sample, page.twelve) })
+                                item.date = Qt.binding(function () { return When.day(page.sample, page.draft.date) })
+                                if (index === 1) { item.texts = 1; item.sender = Str.S.frontSampleName; item.message = Str.S.frontSampleText }
+                                item.lit = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
+                                item.blink = Qt.binding(function () { return page.draft.cursor === "on" })
+                                item.flow = Qt.binding(function () { return page.draft.stripes === "moving" })
                             }
-                            Loader {
-                                active: index === 1 && page.onCalls && !!design.item
-                                source: "../screens/Call.qml"
-                                onLoaded: {
-                                    item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
-                                    item.stripes = design.item.stripes
-                                    item.soft = design.item.lightBlue
-                                    item.back = page.look === "badge" ? "black" : design.item.screenBlue
-                                    item.mode = Qt.binding(function () { return page.draft.calls })
-                                    item.running = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
-                                }
+                        }
+                        Loader {
+                            active: index === 1 && page.onCalls && !!design.item
+                            source: "../screens/Call.qml"
+                            onLoaded: {
+                                item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
+                                item.stripes = design.item.stripes
+                                item.soft = design.item.lightBlue
+                                item.back = page.look === "badge" ? "black" : design.item.screenBlue
+                                item.mode = Qt.binding(function () { return page.draft.calls })
+                                item.running = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
                             }
                         }
                     }
                 }
             }
-            Label {
-                visible: !page.isOurs
-                x: Theme.horizontalPageMargin; width: parent.width - 2 * x
-                horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
-                color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall
-                text: Str.S.frontNoPreview
-            }
-            Item { width: 1; height: Theme.paddingLarge }
+        }
+        Label {
+            visible: !page.isOurs
+            x: Theme.horizontalPageMargin; width: parent.width - 2 * x
+            horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
+            color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall
+            text: Str.S.frontNoPreview
+        }
+        Item { width: 1; height: Theme.paddingLarge }
 
-            Label {
-                visible: settings.status === Loader.Error
-                x: Theme.horizontalPageMargin; width: parent.width - 2 * x
-                wrapMode: Text.Wrap; color: Theme.errorColor
-                text: Str.S.frontUnavailable
-            }
+        Label {
+            visible: settings.status === Loader.Error
+            x: Theme.horizontalPageMargin; width: parent.width - 2 * x
+            wrapMode: Text.Wrap; color: Theme.errorColor
+            text: Str.S.frontUnavailable
+        }
+    }
+
+    // The previews stay put; the settings scroll under them.
+    SilicaFlickable {
+        id: flick
+        anchors { top: column.bottom; left: parent.left; right: parent.right; bottom: parent.bottom }
+        clip: true
+        contentHeight: list.height
+        function reveal() {
+            var h = Theme.itemSizeExtraSmall, y = page.row * h
+            contentY = Math.max(0, Math.min(Math.max(Math.min(contentY, y), y + h - height), list.height - height))
+        }
+        onHeightChanged: reveal()
+        Connections { target: page; onRowChanged: flick.reveal() }
+        VerticalScrollDecorator {}
+        Column {
+            id: list
+            width: parent.width
             Repeater {
                 model: settings.status === Loader.Ready ? page.rows.length : 0
                 BackgroundItem {
