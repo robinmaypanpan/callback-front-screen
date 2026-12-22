@@ -16,9 +16,9 @@ It is one file. There is no PC program, and nothing to connect.
 
 ## See it in action
 
-| Rainbow | Commodore blue | Maze and Desktop |
+| Rainbow | Commodore blue | Maze |
 |---|---|---|
-| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Maze, then Desktop, each with the clock and then a message](docs/maze-and-desktop.gif) |
+| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Maze: clock, then a message, while the maze draws itself](docs/maze.gif) |
 
 [All nine styles are in the gallery](docs/gallery.md).
 
