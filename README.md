@@ -8,8 +8,6 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 - Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Moving stripes and a blinking cursor, if you want them
-- Your choice of 12-hour or 24-hour time, `9:12` or `09:12`, and `22 DEC` or `DEC 22`
-- Preview everything before you save it
 - Go back to Commodore's original screen at any time
 
 It is one file. There is no PC program, and nothing to connect.
