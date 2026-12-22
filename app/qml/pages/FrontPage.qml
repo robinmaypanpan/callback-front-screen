@@ -117,6 +117,9 @@ Page {
                         clip: true
                         Loader {
                             id: design
+                            // Built afresh on each return to the app: in the background
+                            // the drawn lettering is lost, and wouldn't come back.
+                            active: Qt.application.active
                             source: !page.isOurs ? "" : "../screens/Style" + page.look.charAt(0).toUpperCase() + page.look.slice(1) + ".qml"
                             onLoaded: {
                                 item.time = Qt.binding(function () { return When.time(page.sample, page.twelve, page.draft.zero) })
