@@ -61,7 +61,12 @@ If nothing happens when you open the file, or it won't install, try these in ord
    |---|---|
    | <img src="docs/untrusted-1.jpg" width="240" alt="The System tab of Settings, with Untrusted software selected under Security"> | <img src="docs/untrusted-2.jpg" width="240" alt="The Untrusted software page, with Allow untrusted software turned on"> |
 
-2. **Update the phone.** In **Settings**, open **Sailfish OS updates** and install the latest version. Front Screen is only tested on the latest version.
+2. **Update the phone.** On the same **System** tab, scroll further down to **Sailfish OS updates** and open it. Press **Options** and choose **Check for update**. If there is one, install it. When the page says **Up to date**, you have the latest version. Front Screen is only tested on the latest version.
+
+   | Settings > System > Sailfish OS updates | Up to date |
+   |---|---|
+   | <img src="docs/update-1.jpg" width="240" alt="The System tab of Settings, with Sailfish OS updates selected"> | <img src="docs/update-2.jpg" width="240" alt="The Sailfish OS updates page, saying Up to date, version 5.3.0.27"> |
+
 3. **Restart the phone.** Once it is back on, wait 30 seconds so that everything can finish starting up. Then open the file again.
 
 ## Use it
