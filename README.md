@@ -33,7 +33,6 @@ These pictures are drawn on a PC from the app's own files, with colors adjusted 
 - **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
 - **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert".
-- **Version 0.5 is still being tested on the phone.** New in it: the clock and date choices, and going back to Commodore's screen when you uninstall.
 
 ## Install it
 
@@ -62,7 +61,7 @@ Developer mode and SSH are not needed.
 
 To remove the app, uninstall it as usual. If one of its screens is in use, the phone goes back to Commodore's original.
 
-After updating the app, restart the phone. It keeps the old version of a screen in memory until then.
+To update, install the newer file over the old one. Your settings are kept. If you are updating from version 0.5 or earlier and the front screen does not change, restart the phone once.
 
 ## What it does to the phone
 
@@ -80,13 +79,15 @@ Uninstalling puts that setting back. If the front screen is ever blank, install 
 
 ## Make your own style
 
-Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, and `TextFeed.qml` reads the notifications. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
+Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, and `when.js` writes the clock and date. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
 
 ## Build
 
     ./build.sh
 
 It needs only Docker. The app lands in `dist/noarch/`.
+
+To make a release: raise the version in `app/rpm/harbour-frontscreen.spec`, build, put the `.rpm` in `download/`, write `docs/releases/<version>.md`, and push a tag such as `v0.6`. GitHub makes the release.
 
 ## Thanks
 

@@ -2,11 +2,13 @@
 // row; left, right and OK change it in the previews only. Save (right soft
 // key) puts it on the real front screen; leaving without it changes nothing.
 // The previews are the front screen's own designs (copied in by build.sh),
-// and saving points the phone at this app's copy of them. "commodore" is the
+// and saving points the phone at this app's copy of them, in a folder named
+// after the version (see the spec). "commodore" is the
 // phone's original screen, which isn't ours to include, so it has no preview.
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../lib/keys.js" as KeyMap
+import "../lib/version.js" as Version
 import "../screens/when.js" as When
 import "../Strings.js" as Str
 
@@ -17,7 +19,7 @@ Page {
     // What the previews show, and what the front screen has now.
     property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", hours: "phone", zero: "hide", date: "day" })
     property var saved: draft
-    readonly property string ours: String(Qt.resolvedUrl("../screens/AuxDisplay.qml")).replace(/^file:\/\//, "")
+    readonly property string ours: String(Qt.resolvedUrl("../v" + Version.V + "/AuxDisplay.qml")).replace(/^file:\/\//, "")
     readonly property string original: "/usr/share/feature-commodore/auxdisplay/AuxDisplay.qml"
     readonly property bool isOurs: draft.style !== "commodore"
     // Also when the designs are showing from somewhere else, such as a copy in the home folder.
