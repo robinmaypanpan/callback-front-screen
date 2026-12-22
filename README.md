@@ -30,7 +30,6 @@ These pictures are drawn on a PC from the app's own files, with colors adjusted 
 **Use this at your own risk.** This is an unofficial app, provided as is, with no warranty of any kind. You are responsible for what you do with your phone.
 
 - **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
-- **Version 0.3 is still being tested.** The screens have been used on that phone, but switching to them from the app alone is new in this version.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
 - **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert".
 - **Before you uninstall it**, choose **Commodore's original** in the app and save. Otherwise the phone looks for a screen that is no longer there.
