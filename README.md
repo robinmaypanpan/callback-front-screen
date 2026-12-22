@@ -14,7 +14,7 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 
 It is one file. There is no PC program, and nothing to connect.
 
-**[Download the Front Screen app](https://github.com/robinmaypanpan/callback-front-screen/raw/main/download/harbour-frontscreen-0.5-1.noarch.rpm)** (version 0.5, for the phone)
+**[Download the latest version](https://github.com/robinmaypanpan/callback-front-screen/releases/latest)** of the Front Screen app for the phone
 
 ## See it in action
 

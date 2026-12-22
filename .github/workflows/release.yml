@@ -1,0 +1,20 @@
+# Pushing a tag such as v0.5 makes a release with that version's app from
+# download/ and the notes in docs/releases/.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/*.test.js
+      - run: |
+          v="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "download/harbour-frontscreen-$v-1.noarch.rpm" \
+            --title "Front Screen $v" --notes-file "docs/releases/$v.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
