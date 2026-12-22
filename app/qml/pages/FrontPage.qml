@@ -4,7 +4,8 @@
 // The previews are the front screen's own designs (copied in by build.sh),
 // and saving points the phone at this app's copy of them, in a folder named
 // after the version (see the spec). "commodore" is the
-// phone's original screen, which isn't ours to include, so it has no preview.
+// phone's original screen: not ours to include, so its previews load it from the
+// phone (harbour-frontscreen.profile lets the app read it) and show it as it is now.
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../lib/keys.js" as KeyMap
@@ -17,7 +18,7 @@ Page {
     property int row: 0
     readonly property var conf: settings.item
     // What the previews show, and what the front screen has now.
-    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", hours: "phone", zero: "hide", date: "day" })
+    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", maze: "moving", zero: "hide", date: "day" })
     property var saved: draft
     readonly property string ours: String(Qt.resolvedUrl("../v" + Version.V + "/AuxDisplay.qml")).replace(/^file:\/\//, "")
     readonly property string original: "/usr/share/feature-commodore/auxdisplay/AuxDisplay.qml"
@@ -25,35 +26,39 @@ Page {
     // Also when the designs are showing from somewhere else, such as a copy in the home folder.
     readonly property bool dirty: !!conf && (JSON.stringify(draft) !== JSON.stringify(saved) || (isOurs && conf.view !== ours))
     readonly property string look: draft.style
-    readonly property bool hasCursor: isOurs && look !== "badge"
-    readonly property bool hasStripes: look === "badge" || look === "blue"
+    readonly property bool hasCursor: ["blue", "ready", "directory", "adventure", "scores"].indexOf(look) >= 0
+    readonly property bool hasStripes: ["badge", "blue", "raster"].indexOf(look) >= 0
+    // sub: indented under the row or heading above it. heading: a title over the row.
     readonly property var rows: {
         var out = [
-            { key: "style", name: Str.S.frontStyle, values: ["badge", "blue", "ready", "directory", "commodore"],
-              labels: [Str.S.frontStyleBadge, Str.S.frontStyleBlue, Str.S.frontStyleReady, Str.S.frontStyleDirectory, Str.S.frontStyleOriginal] }
+            { key: "style", name: Str.S.frontStyle, values: ["badge", "blue", "raster", "maze", "ready", "directory", "adventure", "scores", "desktop", "commodore"],
+              labels: [Str.S.frontStyleBadge, Str.S.frontStyleBlue, Str.S.frontStyleRaster, Str.S.frontStyleMaze, Str.S.frontStyleReady, Str.S.frontStyleDirectory,
+                       Str.S.frontStyleAdventure, Str.S.frontStyleScores, Str.S.frontStyleDesktop, Str.S.frontStyleOriginal] }
         ]
-        if (isOurs) out.push({ key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
-              labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
+        if (hasStripes) out.push({ sub: true, key: "stripes", name: Str.S.frontStripes, values: ["still", "moving"], labels: [Str.S.frontStripesStill, Str.S.frontStripesMoving] })
+        if (hasCursor) out.push({ sub: true, key: "cursor", name: look === "scores" ? Str.S.frontCoin : Str.S.frontCursor, values: ["on", "off"], labels: [Str.S.frontCursorOn, Str.S.frontCursorOff] })
+        if (isOurs && look === "maze") out.push({ sub: true, key: "maze", name: Str.S.frontMaze, values: ["moving", "still"], labels: [Str.S.frontMazeMoving, Str.S.frontMazeStill] })
         if (isOurs) {
-            out.push({ key: "hours", name: Str.S.frontHours, values: ["phone", "12", "24"], labels: [Str.S.frontHoursPhone, Str.S.frontHours12, Str.S.frontHours24] })
-            out.push({ key: "zero", name: Str.S.frontZero, values: ["show", "hide"], labels: [Str.S.frontZeroShow, Str.S.frontZeroHide] })
-            out.push({ key: "date", name: Str.S.frontDate, values: ["day", "month"], labels: [Str.S.frontDateDay, Str.S.frontDateMonth] })
+            out.push({ heading: Str.S.frontGeneral, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
+                       labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
+            out.push({ sub: true, key: "date", name: Str.S.frontDate, values: ["day", "month"], labels: [Str.S.frontDateDay, Str.S.frontDateMonth] })
+            out.push({ sub: true, key: "zero", name: Str.S.frontZero, values: ["show", "hide"], labels: [Str.S.frontZeroShow, Str.S.frontZeroHide] })
         }
-        if (hasStripes) out.push({ key: "stripes", name: Str.S.frontStripes, values: ["still", "moving"], labels: [Str.S.frontStripesStill, Str.S.frontStripesMoving] })
-        if (hasCursor) out.push({ key: "cursor", name: Str.S.frontCursor, values: ["on", "off"], labels: [Str.S.frontCursorOn, Str.S.frontCursorOff] })
         return out
     }
     readonly property bool onCalls: rows[row] ? rows[row].key === "calls" : false
 
     // A morning time, so that every choice shows.
     readonly property date sample: new Date(2026, 11, 22, 9, 12)
-    readonly property bool twelve: When.twelve(draft.hours, conf ? conf.phoneHours : "24")
+    readonly property bool twelve: !!conf && conf.phoneHours === "12"
 
     function read() {
         var installed = /\/(harbour-frontscreen|callbackapps-front)\//.test(conf.view)
-        saved = { style: installed ? conf.style || "blue" : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes,
-                  hours: String(conf.hours), date: conf.date,
-                  zero: conf.zero || (When.twelve(String(conf.hours), conf.phoneHours) ? "hide" : "show") }
+        // A style that has since been dropped shows as blue on the front screen.
+        var style = rows[0].values.indexOf(conf.style) >= 0 ? conf.style : "blue"
+        saved = { style: installed ? style : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes, maze: conf.maze,
+                  date: conf.date,
+                  zero: conf.zero || (conf.phoneHours === "12" ? "hide" : "show") }
         draft = saved
     }
     function save() {
@@ -102,7 +107,6 @@ Page {
 
         Row {
             id: previews
-            visible: page.isOurs
             // As big as fits, in half steps so that the dots stay even.
             readonly property real zoom: Math.max(1, Math.floor((page.width - 3 * Theme.paddingLarge) / 128) / 2)
             anchors.horizontalCenter: parent.horizontalCenter
@@ -120,15 +124,40 @@ Page {
                             // Built afresh on each return to the app: in the background
                             // the drawn lettering is lost, and wouldn't come back.
                             active: Qt.application.active
-                            source: !page.isOurs ? "" : "../screens/Style" + page.look.charAt(0).toUpperCase() + page.look.slice(1) + ".qml"
+                            source: !page.isOurs ? "file://" + page.original : "../screens/Style" + page.look.charAt(0).toUpperCase() + page.look.slice(1) + ".qml"
                             onLoaded: {
+                                if (!page.isOurs) {
+                                    item.lit = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
+                                    if (index === 1) { item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber; item.ringing = true }
+                                    return
+                                }
                                 item.time = Qt.binding(function () { return When.time(page.sample, page.twelve, page.draft.zero) })
                                 item.ampm = Qt.binding(function () { return When.ampm(page.sample, page.twelve) })
                                 item.date = Qt.binding(function () { return When.day(page.sample, page.draft.date) })
                                 if (index === 1) { item.texts = 1; item.sender = Str.S.frontSampleName; item.message = Str.S.frontSampleText }
+                                if (index === 1 && page.look === "scores") {
+                                    item.texts = 3
+                                    item.list = Qt.binding(function () {
+                                        return [[Str.S.frontSampleName, 12], [Str.S.frontSampleName2, 5], [Str.S.frontSampleName3, 1]].map(function (e) {
+                                            return { who: e[0], at: When.time(new Date(2026, 11, 22, 9, e[1]), page.twelve, page.draft.zero) }
+                                        })
+                                    })
+                                }
                                 item.lit = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
                                 item.blink = Qt.binding(function () { return page.draft.cursor === "on" })
+                                item.draws = Qt.binding(function () { return page.draft.maze === "moving" })
                                 item.flow = Qt.binding(function () { return page.draft.stripes === "moving" })
+                            }
+                        }
+                        // If it won't load, the boxes stay, so that nothing jumps.
+                        Rectangle {
+                            visible: !page.isOurs && design.status === Loader.Error
+                            anchors.fill: parent; color: "black"; border.color: Theme.secondaryColor
+                            Label {
+                                anchors.centerIn: parent; width: parent.width - 16
+                                horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
+                                color: Theme.secondaryColor; font.pixelSize: 12
+                                text: index === 0 ? Str.S.frontNoPreview : Str.S.frontNoPreview2
                             }
                         }
                         Loader {
@@ -138,7 +167,7 @@ Page {
                                 item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
                                 item.stripes = design.item.stripes
                                 item.soft = design.item.lightBlue
-                                item.back = page.look === "badge" ? "black" : design.item.screenBlue
+                                item.back = design.item.color === Qt.rgba(0, 0, 0, 1) ? "black" : design.item.screenBlue
                                 item.mode = Qt.binding(function () { return page.draft.calls })
                                 item.running = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })
                             }
@@ -146,13 +175,6 @@ Page {
                     }
                 }
             }
-        }
-        Label {
-            visible: !page.isOurs
-            x: Theme.horizontalPageMargin; width: parent.width - 2 * x
-            horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
-            color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall
-            text: Str.S.frontNoPreview
         }
         Item { width: 1; height: Theme.paddingLarge }
 
@@ -171,7 +193,9 @@ Page {
         clip: true
         contentHeight: list.height
         function reveal() {
-            var h = Theme.itemSizeExtraSmall, y = page.row * h
+            var line = lines.itemAt(page.row)
+            if (!line) return
+            var h = line.height, y = line.y
             contentY = Math.max(0, Math.min(Math.max(Math.min(contentY, y), y + h - height), list.height - height))
         }
         onHeightChanged: reveal()
@@ -181,26 +205,41 @@ Page {
             id: list
             width: parent.width
             Repeater {
+                id: lines
                 model: settings.status === Loader.Ready ? page.rows.length : 0
-                BackgroundItem {
+                Item {
+                    id: line
                     readonly property var r: page.rows[index] || page.rows[0]
-                    width: column.width; height: Theme.itemSizeExtraSmall
-                    highlighted: down || page.row === index
-                    onClicked: page.change(index, 1)
+                    width: column.width; height: (r.heading ? title.height : 0) + button.height
                     Label {
-                        id: name
+                        id: title
+                        visible: !!line.r.heading
                         x: Theme.horizontalPageMargin
-                        anchors.verticalCenter: parent.verticalCenter
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
-                        text: r.name
+                        height: Theme.itemSizeExtraSmall; verticalAlignment: Text.AlignVCenter
+                        font.pixelSize: Theme.fontSizeSmall; color: Theme.secondaryHighlightColor
+                        text: line.r.heading || ""
                     }
-                    Label {
-                        anchors { left: name.right; leftMargin: Theme.paddingMedium; right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
-                        horizontalAlignment: Text.AlignRight; truncationMode: TruncationMode.Fade
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: parent.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
-                        text: "‹ " + r.labels[Math.max(0, r.values.indexOf(page.current(r)))] + " ›"
+                    BackgroundItem {
+                        id: button
+                        anchors.bottom: parent.bottom
+                        width: parent.width; height: Theme.itemSizeExtraSmall
+                        highlighted: down || page.row === index
+                        onClicked: page.change(index, 1)
+                        Label {
+                            id: name
+                            x: Theme.horizontalPageMargin + (line.r.sub ? Theme.paddingLarge : 0)
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: Theme.fontSizeSmall
+                            color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
+                            text: line.r.name
+                        }
+                        Label {
+                            anchors { left: name.right; leftMargin: Theme.paddingMedium; right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
+                            horizontalAlignment: Text.AlignRight; truncationMode: TruncationMode.Fade
+                            font.pixelSize: Theme.fontSizeSmall
+                            color: parent.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
+                            text: "‹ " + line.r.labels[Math.max(0, line.r.values.indexOf(page.current(line.r)))] + " ›"
+                        }
                     }
                 }
             }

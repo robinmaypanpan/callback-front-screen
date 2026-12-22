@@ -1,5 +1,6 @@
 # Pushing a tag such as v0.5 makes a release with that version's app from
-# download/ and the notes in docs/releases/.
+# download/ and the notes in docs/releases/. It also brings the notes of the
+# earlier releases up to date with their files there.
 name: Release
 on:
   push:
@@ -14,7 +15,11 @@ jobs:
       - run: node --test tests/*.test.js
       - run: |
           v="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "download/harbour-frontscreen-$v-1.noarch.rpm" \
+          gh release create "$GITHUB_REF_NAME" "download/fs-$v.rpm" \
             --title "Front Screen $v" --notes-file "docs/releases/$v.md"
+          for f in docs/releases/*.md; do
+            old="v$(basename "$f" .md)"
+            [ "$old" = "$GITHUB_REF_NAME" ] || gh release edit "$old" --notes-file "$f"
+          done
         env:
           GH_TOKEN: ${{ github.token }}

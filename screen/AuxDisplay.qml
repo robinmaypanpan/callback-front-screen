@@ -18,10 +18,12 @@ Rectangle {
     property string callerName
 
     readonly property string keys: "/apps/callbackapps/frontscreen/"
-    readonly property var styles: ({ blue: "StyleBlue.qml", badge: "StyleBadge.qml", ready: "StyleReady.qml", directory: "StyleDirectory.qml" })
+    readonly property var styles: ({ blue: "StyleBlue.qml", badge: "StyleBadge.qml", ready: "StyleReady.qml", directory: "StyleDirectory.qml",
+                                   raster: "StyleRaster.qml", maze: "StyleMaze.qml", adventure: "StyleAdventure.qml",
+                                   scores: "StyleScores.qml", desktop: "StyleDesktop.qml" })
     readonly property var feed: feedLoader.status === Loader.Ready ? feedLoader.item : null
     readonly property bool privacy: AccessPolicy.privacyModeActive
-    readonly property bool twelveHour: When.twelve(hours.value, timeFormat.value)
+    readonly property bool twelveHour: timeFormat.value === "12"
     readonly property date now: clock.time
 
     width: 128
@@ -32,7 +34,7 @@ Rectangle {
     ConfigurationValue { id: calls; key: root.keys + "calls"; defaultValue: "loading" }
     ConfigurationValue { id: cursor; key: root.keys + "cursor"; defaultValue: "on" }
     ConfigurationValue { id: stripes; key: root.keys + "stripes"; defaultValue: "still" }
-    ConfigurationValue { id: hours; key: root.keys + "hours"; defaultValue: "phone" }
+    ConfigurationValue { id: maze; key: root.keys + "maze"; defaultValue: "moving" }
     ConfigurationValue { id: zero; key: root.keys + "zero"; defaultValue: "" }
     ConfigurationValue { id: dateOrder; key: root.keys + "date"; defaultValue: "day" }
     ConfigurationValue { id: timeFormat; key: "/sailfish/i18n/lc_timeformat24h"; defaultValue: "24" }
@@ -54,8 +56,10 @@ Rectangle {
             p.lit = Qt.binding(function() { return root.lit && !root.ringing })
             p.blink = Qt.binding(function() { return cursor.value === "on" })
             p.flow = Qt.binding(function() { return stripes.value === "moving" })
+            p.draws = Qt.binding(function() { return maze.value !== "still" })
             p.time = Qt.binding(function() { return When.time(root.now, root.twelveHour, zero.value) })
             p.ampm = Qt.binding(function() { return When.ampm(root.now, root.twelveHour) })
+            p.hour = Qt.binding(function() { return root.now.getHours() })
             p.date = Qt.binding(function() { return When.day(root.now, dateOrder.value) })
             p.battery = Qt.binding(function() { return Math.max(0, Math.min(100, batteryStatus.chargePercentage)) })
             p.bars = Qt.binding(function() {
@@ -63,6 +67,11 @@ Rectangle {
             })
             p.texts = Qt.binding(function() { return root.feed ? root.feed.texts : 0 })
             p.sender = Qt.binding(function() { return root.privacy ? (root.feed && root.feed.isText ? "New text" : "New alert") : root.feed ? root.feed.sender : "" })
+            p.list = Qt.binding(function() {
+                return (root.feed ? root.feed.list : []).map(function(e) {
+                    return { who: root.privacy ? (e.isText ? "New text" : "New alert") : e.who, at: When.time(e.when, root.twelveHour, zero.value) }
+                })
+            })
             p.message = Qt.binding(function() { return root.privacy || !root.feed ? "" : root.feed.message })
         }
     }

@@ -2,12 +2,12 @@
 
 Commodore 64 style front screens for the Commodore Callback 8020, and an app on the phone to choose between them. The clock, your newest notification and incoming calls, in the colors and lettering of a C64.
 
-![The four styles, with the clock on top and a message below](docs/styles.png)
+![Rainbow, Commodore blue, Maze and Desktop, with the clock on top and a message below](docs/styles.png)
 
-- Four styles: Rainbow, Commodore blue, Start-up and Disk directory
+- Nine styles: Rainbow, Commodore blue, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
 - Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
-- Moving stripes and a blinking cursor, if you want them
+- Moving stripes, a blinking cursor and a maze that draws itself, if you want them
 - Go back to Commodore's original screen at any time
 
 It is one file. There is no PC program, and nothing to connect.
@@ -16,9 +16,11 @@ It is one file. There is no PC program, and nothing to connect.
 
 ## See it in action
 
-| Rainbow | Commodore blue | Start-up and Disk directory |
+| Rainbow | Commodore blue | Maze and Desktop |
 |---|---|---|
-| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Start-up, then Disk directory](docs/start-up-and-directory.gif) |
+| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Maze, then Desktop, each with the clock and then a message](docs/maze-and-desktop.gif) |
+
+[All nine styles are in the gallery](docs/gallery.md).
 
 The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
 
@@ -57,9 +59,11 @@ While you use it, it does not use root or change any system files. It changes on
 
 Your choices, and which notifications you have already seen, are kept under `/apps/callbackapps/frontscreen/`. That list holds numbers and times, never what a message says. The app does not use the internet.
 
+It also adds one small sandbox rule, `/etc/sailjail/permissions/harbour-frontscreen.profile`. It lets the app read the folder with the phone's own front screen, so that it can preview it. Uninstalling removes the rule.
+
 The animations only run while the front screen is lit or a call is ringing, to spare the battery.
 
-Uninstalling puts that setting back. If the front screen is ever blank, install the app again, choose **Commodore's original** and save. Or, with developer mode on, log in over SSH as `defaultuser` and run:
+Uninstalling puts that setting back. If the front screen is ever blank, install the app again, choose **Default** and save. Or, with developer mode on, log in over SSH as `defaultuser` and run:
 
     dconf reset /desktop/lipstick-jolla-home/aux_display_view
 
@@ -73,7 +77,7 @@ Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `Sty
 
 It needs only Docker. The app lands in `dist/noarch/`.
 
-To make a release: raise the version in `app/rpm/harbour-frontscreen.spec`, build, put the `.rpm` in `download/`, write `docs/releases/<version>.md`, and push a tag such as `v0.6`. GitHub makes the release.
+To make a release: raise the version in `app/rpm/harbour-frontscreen.spec`, build, put the `.rpm` in `download/` as `fs-<version>.rpm`, write `docs/releases/<version>.md`, and push a tag such as `v0.6`. GitHub makes the release.
 
 ## Thanks
 

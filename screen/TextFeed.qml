@@ -13,6 +13,7 @@ Item {
     property bool isText          // the newest is a text message
     property string sender
     property string message
+    property var list: []        // the newest three, newest first: { who, isText, when }
 
     // One notification, as it is now: a new message in it makes it unseen again.
     function mark(note) { return note.id + ":" + note.timestamp.getTime() + ":" + note.itemCount }
@@ -28,7 +29,12 @@ Item {
         refresh()
     }
 
+    // A text is headed by its sender, anything else by its app.
+    function texty(note) { return /^x-nemo\.messaging\./.test(note.category) }
+    function who(note) { return (texty(note) ? "" : note.appName) || note.summary || "New" }
+
     function refresh() {
+        var waiting = []
         var n = 0, newest = null, old = String(seen.value).split(" ")
         for (var i = 0; i < notes.count; ++i) {
             var entry = notes.objectAt(i)
@@ -39,15 +45,17 @@ Item {
                     || old.indexOf(mark(note)) >= 0)
                 continue
             n += Math.max(1, note.itemCount || 1)
+            waiting.push(note)
             if (!newest || note.timestamp > newest.timestamp)
                 newest = note
         }
-        isText = !!newest && /^x-nemo\.messaging\./.test(newest.category)
+        isText = !!newest && texty(newest)
         var title = newest ? newest.summary || "" : "", body = newest ? newest.body || "" : ""
-        // A text is headed by its sender, anything else by its app.
         var app = newest && !isText ? newest.appName || "" : ""
         sender = app || title || "New"
         message = app && title && title !== app ? title + (body ? ": " + body : "") : body
+        waiting.sort(function(a, b) { return b.timestamp - a.timestamp })
+        list = waiting.slice(0, 3).map(function(note) { return { who: who(note), isText: texty(note), when: note.timestamp } })
         texts = n
     }
 

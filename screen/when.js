@@ -6,9 +6,6 @@ var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OC
 
 function two(n) { return (n < 10 ? "0" : "") + n; }
 
-// hours: "12", "24", or anything else to follow the phone's own setting.
-function twelve(hours, phone) { return hours === "12" || (hours !== "24" && phone === "12"); }
-
 // zero: "show", "hide", or anything else for the usual: 09:12 on a 24-hour
 // clock, 9:12 on a 12-hour one.
 function zeroShown(zero, isTwelve) { return zero === "show" || (zero !== "hide" && !isTwelve); }

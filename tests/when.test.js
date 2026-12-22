@@ -10,12 +10,6 @@ test('time', () => {
     assert.equal(w.time(at(0, 0), false, 'hide'), '0:00');
     assert.equal(w.time(at(21, 40), true, 'show'), '09:40');
 });
-test('12 or 24 hours', () => {
-    assert.equal(w.twelve('phone', '12'), true);
-    assert.equal(w.twelve('', '24'), false);
-    assert.equal(w.twelve('24', '12'), false);
-    assert.equal(w.twelve('12', '24'), true);
-});
 test('AM and PM', () => {
     assert.equal(w.ampm(at(12, 0), true), 'PM'); assert.equal(w.ampm(at(0, 0), true), 'AM'); assert.equal(w.ampm(at(12, 0), false), '');
 });
