@@ -1,6 +1,6 @@
 Name:       harbour-frontscreen
-Version:    0.8
-Release:    11
+Version:    0.8.2
+Release:    2
 Summary:    Style and animations for the front screen
 License:    MIT
 BuildArch:  noarch

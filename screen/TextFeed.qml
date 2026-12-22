@@ -73,13 +73,13 @@ Item {
     }
 
     JollaNotificationListModel {
-        id: list
+        id: waitingNotes
         filters: [ { "property": "category", "comparator": "!match", "value": "^x-nemo.system-update" } ]
     }
 
     Instantiator {
         id: notes
-        model: list
+        model: waitingNotes
         delegate: QtObject {
             readonly property QtObject note: modelData
             readonly property string stamp: note ? note.summary + note.body + note.timestamp + note.itemCount : ""

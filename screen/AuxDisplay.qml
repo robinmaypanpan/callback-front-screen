@@ -38,8 +38,13 @@ Rectangle {
     ConfigurationValue { id: zero; key: root.keys + "zero"; defaultValue: "" }
     ConfigurationValue { id: dateOrder; key: root.keys + "date"; defaultValue: "day" }
     ConfigurationValue { id: timeFormat; key: "/sailfish/i18n/lc_timeformat24h"; defaultValue: "24" }
+    // After a volume key, lit goes false while the display can still be seen, so
+    // everything keeps going a little longer.
+    readonly property bool awake: lit || linger.running
+    onLitChanged: if (lit) linger.stop(); else linger.restart()
+    Timer { id: linger; interval: 20000 }
     // Off while unlit, so lighting the display reads the time afresh.
-    WallClock { id: clock; enabled: root.lit; updateFrequency: WallClock.Minute }
+    WallClock { id: clock; enabled: root.awake; updateFrequency: WallClock.Minute }
     BatteryStatus { id: batteryStatus }
     SimManager { id: sims }
     OfonoNetworkRegistration { id: network; modemPath: sims.activeModem }
@@ -53,7 +58,7 @@ Rectangle {
         source: root.styles[style.value] || root.styles.blue
         onLoaded: {
             var p = item
-            p.lit = Qt.binding(function() { return root.lit && !root.ringing })
+            p.lit = Qt.binding(function() { return root.awake && !root.ringing })
             p.blink = Qt.binding(function() { return cursor.value === "on" })
             p.flow = Qt.binding(function() { return stripes.value === "moving" })
             p.draws = Qt.binding(function() { return maze.value !== "still" })
