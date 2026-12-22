@@ -45,16 +45,6 @@ Developer mode and SSH are not needed.
 3. Press **Save**, the right soft key.
 4. Close the phone and press the side button to look.
 
-| Setting | Choices |
-|---|---|
-| Style | Rainbow, Commodore blue, Start-up, Disk directory, Commodore's original |
-| Incoming calls | Tape loading, Rolling bars, Still |
-| Clock | Same as phone, 12-hour, 24-hour |
-| Leading zero | Show, Hide |
-| Date | 22 DEC, DEC 22 |
-| Stripes | Still, Moving |
-| Cursor | Blinking, Steady |
-
 To remove the app, uninstall it as usual. If one of its screens is in use, the phone goes back to Commodore's original.
 
 To update, install the newer file over the old one. Your settings are kept. If you are updating from version 0.5 or earlier and the front screen does not change, restart the phone once.
