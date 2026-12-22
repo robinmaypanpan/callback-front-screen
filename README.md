@@ -22,8 +22,6 @@ It is one file. There is no PC program, and nothing to connect.
 
 The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
 
-These pictures are drawn on a PC from the app's own files, with colors adjusted to estimate how the phone's screen shows them. The names and messages are made up.
-
 ## Read this first
 
 **Use this at your own risk.** This is an unofficial app, provided as is, with no warranty of any kind. You are responsible for what you do with your phone.
