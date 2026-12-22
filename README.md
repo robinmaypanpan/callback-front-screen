@@ -51,6 +51,19 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 
 Developer mode and SSH are not needed.
 
+### I tried to install it and it's not working
+
+If nothing happens when you open the file, or it won't install, try these in order:
+
+1. **Allow untrusted software.** Open **Settings**, go to the **System** tab, and scroll down to **Security**. Open **Untrusted software** and turn on **Allow untrusted software**. The dot beside it lights up when it is on.
+
+   | Settings > System > Untrusted software | Turned on |
+   |---|---|
+   | <img src="docs/untrusted-1.jpg" width="240" alt="The System tab of Settings, with Untrusted software selected under Security"> | <img src="docs/untrusted-2.jpg" width="240" alt="The Untrusted software page, with Allow untrusted software turned on"> |
+
+2. **Update the phone.** In **Settings**, open **Sailfish OS updates** and install the latest version. Front Screen is only tested on the latest version.
+3. **Restart the phone.** Once it is back on, wait 30 seconds so that everything can finish starting up. Then open the file again.
+
 ## Use it
 
 1. Open **Front Screen**.
