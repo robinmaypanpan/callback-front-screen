@@ -18,11 +18,11 @@ It is one file. There is no PC program, and nothing to connect.
 
 ## See it in action
 
+**The Commodore blue picture below flashes quickly**, about 12 times a second on the phone. It shows **Tape loading**, the default animation for incoming calls ([see it on Rainbow](docs/tape-loading.gif)). If flashing lights are a problem for you or people near you, choose Rolling bars or Still in the app.
+
 | Rainbow | Commodore blue | Start-up and Disk directory |
 |---|---|---|
-| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Start-up, then Disk directory](docs/start-up-and-directory.gif) |
-
-The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
+| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call with the tape-loading bars](docs/blue.gif) | ![Start-up, then Disk directory](docs/start-up-and-directory.gif) |
 
 These pictures are drawn on a PC from the app's own files, with colors adjusted to estimate how the phone's screen shows them. The names and messages are made up.
 
