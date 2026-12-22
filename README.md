@@ -5,15 +5,13 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 ![Rainbow, Classic C64, Maze and Desktop, with the clock on top and a message below](docs/styles.png)
 
 - Nine styles: Rainbow, Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
-- Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
-- Music, podcasts and other audio: the cover, title and artist, drawn to suit each style. A waiting notification comes first.
-- A moving charging screen while the phone is plugged in, and a warning at 15% battery
-- Show the full message, only who it is from, or no details at all
-- Classic C64 in six colors: C64 blue, C128 green, amber, red, purple and VIC-20 white
+- Your newest notifications show up on the front screen.
+- Music, podcasts and other audio: the cover, title and artist, drawn to suit each style.
+- A charging screen while the phone is plugged in, and a warning at 15% battery
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Go back to Commodore's original screen at any time
 
-It is one file. There is no PC program, and nothing to connect.
+I made this to be very simple: A single native Sailfish app with no extra helpers or PC programs or anything.
 
 **[Download the latest version](https://github.com/robinmaypanpan/callback-front-screen/releases/latest)** of the Front Screen app for the phone
 
@@ -38,7 +36,6 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 ## Read this first
 
 **Use this at your own risk.** This is an unofficial app, provided as is, with no warranty of any kind. You are responsible for what you do with your phone.
-
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
 - **People near you can read your messages.** The front screen shows who a message is from and what it says. Under **Notifications** you can choose **Sender only** or **No details**. In the phone's privacy mode it only says "New text" or "New alert". They can also see what you are playing; you can turn that off.
 
