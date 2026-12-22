@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // A black-and-white desktop with the clock and the message in windows.
 Panel {
     id: p
+    chargeScreen: Component { ChargeDesktop { panel: p } }
     playScreen: Component { PlayDesktop { panel: p } }
     color: "white"
     ink: "#080470"

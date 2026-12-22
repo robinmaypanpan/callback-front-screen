@@ -7,6 +7,8 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 - Nine styles: Rainbow, Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
 - Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
 - Music, podcasts and other audio: the cover, title and artist, drawn to suit each style. A waiting notification comes first.
+- A moving charging screen while the phone is plugged in, and a warning at 15% battery
+- Show the full message, only who it is from, or no details at all
 - Classic C64 in six colors: C64 blue, C128 green, amber, red, purple and VIC-20 white
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Moving stripes, a blinking cursor and a maze that draws itself, if you want them
@@ -26,6 +28,10 @@ While audio is playing:
 
 ![Rainbow, Classic C64, Text adventure and Desktop, each with a cover, a title and an artist](docs/playing.png)
 
+While charging:
+
+![All nine styles charging, each with its own moving battery level](docs/charging.gif)
+
 [All nine styles are in the gallery](docs/gallery.md).
 
 The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
@@ -36,7 +42,7 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 
 - **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
-- **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert". They can also see what you are playing; you can turn that off.
+- **People near you can read your messages.** The front screen shows who a message is from and what it says. Under **Notifications** you can choose **Sender only** or **No details**. In the phone's privacy mode it only says "New text" or "New alert". They can also see what you are playing; you can turn that off.
 
 ## Install it
 
@@ -75,7 +81,7 @@ Uninstalling puts that setting back. If the front screen is ever blank, install 
 
 ## Make your own style
 
-Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
+Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`, and its charging and low battery screen a third, such as `ChargeBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
 
 ## Build
 

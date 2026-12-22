@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // a disk directory.
 Panel {
     id: p
+    chargeScreen: Component { ChargeDirectory { panel: p } }
     playScreen: Component { PlayDirectory { panel: p } }
     color: screenBlue
     DotText { x: 4; y: 5; color: p.lightBlue; text: "LOAD\"$\",8" }
@@ -22,7 +23,7 @@ Panel {
     }
     Item {
         visible: p.hasText
-        DotText { x: 4; y: 62; color: "#f5c000"; text: p.texts + " \"" + p.sender.slice(0, 7) + "\" NEW" }
+        DotText { x: 4; y: 62; color: "#f5c000"; text: p.texts + " \"" + p.sender.replace(/^New (?=text$|alert$)/, "").slice(0, 7) + "\" NEW" }
         DotText { x: 4; y: 76; color: "white"; text: Dots.wrap(p.message, 15, 6) }
         DotText { x: 108; y: 142; color: p.lightBlue; text: p.ampm }
         DotText { x: 4; y: 142; color: p.lightBlue; text: "READY." }

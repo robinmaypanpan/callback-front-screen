@@ -9,4 +9,4 @@ out=$(timeout 30 docker run --rm -e HOME=/tmp -e QT_FORCE_STDERR_LOGGING=1 -e QT
   -v "$PWD/tests/music":/t:ro -v "$tmp":/q:ro callback-render /usr/lib64/qt5/bin/qmlscene -I /t/mods /t/music.qml 2>&1 | grep -v XDG)
 echo "$out"
 echo "$out" | grep -qE 'Error|NOT OK' && exit 1
-[ "$(echo "$out" | grep -c ' ok ')" = 6 ] && echo "music: pass"
+[ "$(echo "$out" | grep -c ' ok ')" = 7 ] && echo "music: pass"

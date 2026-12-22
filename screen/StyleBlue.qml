@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // Classic C64: C64 screen, big clock, and the newest unread text.
 Panel {
     id: p
+    chargeScreen: Component { ChargeBlue { panel: p } }
     playScreen: Component { PlayBlue { panel: p } }
     color: screenBlue
     // screen, lettering, clock and message, sender. Not color names, which QML

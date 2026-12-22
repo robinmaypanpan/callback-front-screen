@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // A demo's title screen: shaded bars above and below, metal numbers.
 Panel {
     id: p
+    chargeScreen: Component { ChargeRaster { panel: p } }
     playScreen: Component { PlayRaster { panel: p; metal: p.metal } }
     color: "black"
     readonly property var metal: ["#ffffff", "#ffe808", "#ffc000", "#ff9000", "#ff6000", "#ff3800", "#ff1800", "#d00000"]

@@ -30,10 +30,22 @@ Rectangle {
     property int length           // seconds, 0 if not known
     property bool onPanel         // on the front screen itself, not a preview
     property Component playScreen
-    readonly property bool playing: music && !hasText && playScreen !== null
+    readonly property bool playing: music && !hasText && !arrived && playScreen !== null
     readonly property real progress: length > 0 ? Math.min(1, elapsed / length) : 0
     readonly property string playedText: When.length(elapsed)
     readonly property string lengthText: When.length(length)
+    // Plugged in; calls, messages and audio come first.
+    property bool charging
+    property Component chargeScreen
+    property bool low             // 15% or less, not plugged in
+    property bool arrived         // just plugged in: for a moment, before all but calls
+    readonly property bool powering: (arrived || (charging || low) && !hasText && !playing) && chargeScreen !== null
+    readonly property bool covered: playing || powering
+    property int pulse            // moves the charging screens
+    // How many of n cells to light: the real level, then one more each beat, and round again.
+    function sweep(n) { var on = level(n); return low ? on : on >= n ? n : Math.min(n, on + pulse % (n - on + 4)) }
+    // When low, what is left blinks slowly.
+    function level(n) { return !low ? Math.round(n * battery / 100) : pulse % 8 < 5 ? Math.max(1, Math.round(n * battery / 100)) : 0 }
     property string tint: "c64"   // Classic C64's colors
     // Dark on purpose: the panel shows dark blue far brighter than a PC does.
     property color screenBlue: "#100e30"
@@ -46,7 +58,8 @@ Rectangle {
     clip: true
     onBlinkChanged: cursorOn = true
     onFlowChanged: shift = 0
-    Loader { z: 1; anchors.fill: parent; sourceComponent: panel.playing ? panel.playScreen : null }
+    Loader { z: 1; anchors.fill: parent; sourceComponent: panel.playing ? panel.playScreen : panel.powering ? panel.chargeScreen : null }
+    Timer { interval: 250; repeat: true; running: panel.lit && panel.powering && panel.battery < 100; onTriggered: ++panel.pulse }
     // Only while lit, to spare the battery.
     Timer { interval: 330; repeat: true; running: panel.lit && panel.blink; onTriggered: panel.cursorOn = !panel.cursorOn }
     Timer { interval: 180; repeat: true; running: panel.lit && panel.flow; onTriggered: panel.shift = (panel.shift + 4) % 5 }

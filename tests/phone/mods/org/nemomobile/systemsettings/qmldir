@@ -1,0 +1,2 @@
+module org.nemomobile.systemsettings
+BatteryStatus 1.0 BatteryStatus.qml

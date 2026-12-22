@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // An arcade machine waiting for a coin; the score table is who has written.
 Panel {
     id: p
+    chargeScreen: Component { ChargeScores { panel: p } }
     playScreen: Component { PlayScores { panel: p } }
     color: "black"
     readonly property var table: list.length ? list : [{ who: sender, at: "" }]
@@ -31,7 +32,7 @@ Panel {
                 readonly property color ink: p.stripes[2 - index]
                 y: 43 + index * 12
                 DotText { x: 4; color: ink; text: ["1ST", "2ND", "3RD"][index] }
-                DotText { x: 32; color: ink; text: Dots.plain(entry.who).slice(0, entry.at ? 6 : 11).toUpperCase() }
+                DotText { x: 32; color: ink; text: Dots.plain(entry.who).replace(/^New (?=text$|alert$)/, "").slice(0, entry.at ? 6 : 11).toUpperCase() }
                 DotText { x: 124 - width; color: ink; visible: entry.at !== ""; text: entry.at }
             }
         }

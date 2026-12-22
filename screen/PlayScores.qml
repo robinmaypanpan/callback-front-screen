@@ -15,6 +15,6 @@ Rectangle {
         visible: play.panel.length > 0
         DotText { x: 4; y: 136; color: play.panel.stripes[3]; text: "TIME" }
         DotText { x: 125 - width; y: 136; color: play.panel.stripes[3]; text: play.panel.playedText }
-        Repeater { model: 15; Rectangle { x: 4 + index * 8; y: 149; width: 6; height: 6; color: index < 15 * play.panel.progress ? play.panel.stripes[1] : "#282828" } }
+        Repeater { model: 15; Rectangle { x: 4 + index * 8; y: 149; width: 6; height: 6; color: index < 15 * play.panel.progress ? play.panel.stripes[1] : "#08080f" } }
     }
 }

@@ -5,6 +5,7 @@ import "rooms.js" as Rooms
 // A text adventure: the room changes through the day, a message is a note.
 Panel {
     id: p
+    chargeScreen: Component { ChargeAdventure { panel: p } }
     playScreen: Component { PlayAdventure { panel: p } }
     color: "black"
     readonly property color green: "#30c000"

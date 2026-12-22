@@ -20,9 +20,13 @@ Item {
     property int elapsed
 
     function words(v) { return v === undefined || v === null ? "" : v.join ? v.join(", ") : String(v) }
-    // Milliseconds, or microseconds from some players: no track is 11 hours long.
-    function seconds(v) { v = Number(v) || 0; return Math.round(v > 4e7 ? v / 1e6 : v / 1e3) }
-    function look() { var v = Number(controller.position) || 0; elapsed = Math.round(Number(meta && meta.duration) > 4e7 ? v / 1e6 : v / 1e3) }
+    // The phone gives milliseconds, but its own Media app shares its lengths a
+    // thousand times too small.
+    function seconds(v) {
+        v = Number(v) || 0
+        return Math.round(/jolla-mediaplayer/.test(controller.currentService) && v < 36000 ? v : v / 1000)
+    }
+    function look() { elapsed = Math.round((Number(controller.position) || 0) / 1000) }
 
     onGoingChanged: { look(); if (going) hold.stop(); else hold.restart() }
     onTitleChanged: look()

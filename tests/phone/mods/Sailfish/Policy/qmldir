@@ -1,0 +1,2 @@
+module Sailfish.Policy
+singleton AccessPolicy 1.0 AccessPolicy.qml

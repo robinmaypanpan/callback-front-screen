@@ -4,9 +4,10 @@ import "dots.js" as Dots
 // The clock and message over a maze.
 Panel {
     id: p
+    chargeScreen: Component { ChargeMaze { panel: p } }
     playScreen: Component { PlayMaze { panel: p } }
     color: screenBlue
-    Maze { id: maze; anchors.fill: parent; color: "#3a36d0"; running: p.lit && p.draws && !p.playing }
+    Maze { id: maze; anchors.fill: parent; color: "#3a36d0"; running: p.lit && p.draws && !p.covered }
     // Standing still, it's a new maze each time: drawn as the light goes out.
     onLitChanged: if (!lit && !draws) maze.renew()
 

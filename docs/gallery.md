@@ -2,7 +2,7 @@
 
 [Back to the main page](../README.md)
 
-Each picture shows the clock, a message, and audio playing.
+Each picture shows the clock, a message, audio playing, and charging.
 
 | | |
 |---|---|
@@ -12,10 +12,14 @@ Each picture shows the clock, a message, and audio playing.
 | **Text adventure**: the room changes through the day<br>![Text adventure](gallery/adventure.png) | **High scores**: your three newest notifications<br>![High scores](gallery/scores.png) |
 | **Desktop**<br>![Desktop](gallery/desktop.png) | |
 
+## Low battery
+
+At 15% or less, when not plugged in.
+
+![Low battery in all nine styles](low-battery.png)
+
 ## Classic C64 colors
 
 C64 blue, C128 green, Amber, Red, Purple and VIC-20 white.
 
 ![The six colors of Classic C64](colors.png)
-
-**Default**, the last choice in the app, is the screen the phone came with.

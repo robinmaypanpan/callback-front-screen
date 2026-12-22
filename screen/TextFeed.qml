@@ -13,6 +13,7 @@ Item {
     property bool isText          // the newest is a text message
     property string sender
     property string message
+    property string source        // the sender or app, never any of the message
     property var list: []        // the newest three, newest first: { who, isText, when }
 
     // One notification, as it is now: a new message in it makes it unseen again.
@@ -31,6 +32,8 @@ Item {
 
     // A text is headed by its sender, anything else by its app.
     function texty(note) { return /^x-nemo\.messaging\./.test(note.category) }
+    // The same without a headline, which can give a message away.
+    function from(note) { return texty(note) ? note.summary || "New text" : note.appName || "New alert" }
     function who(note) { return (texty(note) ? "" : note.appName) || note.summary || "New" }
 
     function refresh() {
@@ -52,10 +55,11 @@ Item {
         isText = !!newest && texty(newest)
         var title = newest ? newest.summary || "" : "", body = newest ? newest.body || "" : ""
         var app = newest && !isText ? newest.appName || "" : ""
+        source = newest ? from(newest) : ""
         sender = app || title || "New"
         message = app && title && title !== app ? title + (body ? ": " + body : "") : body
         waiting.sort(function(a, b) { return b.timestamp - a.timestamp })
-        list = waiting.slice(0, 3).map(function(note) { return { who: who(note), isText: texty(note), when: note.timestamp } })
+        list = waiting.slice(0, 3).map(function(note) { return { who: who(note), source: from(note), isText: texty(note), when: note.timestamp } })
         texts = n
     }
 
