@@ -11,7 +11,6 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 - Show the full message, only who it is from, or no details at all
 - Classic C64 in six colors: C64 blue, C128 green, amber, red, purple and VIC-20 white
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
-- Moving stripes, a blinking cursor and a maze that draws itself, if you want them
 - Go back to Commodore's original screen at any time
 
 It is one file. There is no PC program, and nothing to connect.
