@@ -4,20 +4,10 @@ import "dots.js" as Dots
 // A black-and-white desktop with the clock and the message in windows.
 Panel {
     id: p
+    playScreen: Component { PlayDesktop { panel: p } }
     color: "white"
-    readonly property color ink: "#080470"
-    Canvas {   // the gray is a checkerboard: the panel can't show an even gray
-        anchors.fill: parent
-        antialiasing: false
-        smooth: false
-        onPaint: {
-            var ctx = getContext("2d")
-            ctx.reset()
-            ctx.fillStyle = "black"
-            for (var y = 12; y < 160; ++y)
-                for (var x = y % 2; x < 128; x += 2) ctx.fillRect(x, y, 1, 1)
-        }
-    }
+    ink: "#080470"
+    Checks { anchors.fill: parent }
     Rectangle { width: 128; height: 12; color: "white" }
     Rectangle { y: 12; width: 128; height: 1; color: "black" }
     DotText { x: 4; y: 2; color: "black"; text: p.date.slice(4) }

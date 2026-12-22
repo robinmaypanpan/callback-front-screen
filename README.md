@@ -1,11 +1,13 @@
 # Callback Front Screen
 
-Commodore 64 style front screens for the Commodore Callback 8020, and an app on the phone to choose between them. The clock, your newest notification and incoming calls, in the colors and lettering of a C64.
+Commodore 64 style front screens for the Commodore Callback 8020, and an app on the phone to choose between them. The clock, your newest notification, what is playing and incoming calls, in the colors and lettering of a C64.
 
-![Rainbow, Commodore blue, Maze and Desktop, with the clock on top and a message below](docs/styles.png)
+![Rainbow, Classic C64, Maze and Desktop, with the clock on top and a message below](docs/styles.png)
 
-- Nine styles: Rainbow, Commodore blue, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
+- Nine styles: Rainbow, Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
 - Your newest notification, with a count of any others. It goes away when you open the phone, like the blue light does, and stays in the phone's own list.
+- Music, podcasts and other audio: the cover, title and artist, drawn to suit each style. A waiting notification comes first.
+- Classic C64 in six colors: C64 blue, C128 green, amber, red, purple and VIC-20 white
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Moving stripes, a blinking cursor and a maze that draws itself, if you want them
 - Go back to Commodore's original screen at any time
@@ -16,9 +18,13 @@ It is one file. There is no PC program, and nothing to connect.
 
 ## See it in action
 
-| Rainbow | Commodore blue | Maze |
+| Rainbow | Classic C64 | Maze |
 |---|---|---|
-| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Commodore blue: clock, a message, then a call](docs/blue.gif) | ![Maze: clock, then a message, while the maze draws itself](docs/maze.gif) |
+| ![Rainbow: clock, a message, then a newer one](docs/rainbow.gif) | ![Classic C64: clock, a message, then a call](docs/blue.gif) | ![Maze: clock, then a message, while the maze draws itself](docs/maze.gif) |
+
+While audio is playing:
+
+![Rainbow, Classic C64, Text adventure and Desktop, each with a cover, a title and an artist](docs/playing.png)
 
 [All nine styles are in the gallery](docs/gallery.md).
 
@@ -30,7 +36,7 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 
 - **It is new, and has been tried on one phone**, running Sailfish OS 5.3.0.27.
 - **It could stop working at any time.** It depends on how the phone's software works today, and Commodore or Jolla can change that without notice.
-- **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert".
+- **People near you can read your messages.** The front screen shows who a message is from and what it says. In the phone's privacy mode it only says "New text" or "New alert". They can also see what you are playing; you can turn that off.
 
 ## Install it
 
@@ -57,7 +63,7 @@ While you use it, it does not use root or change any system files. It changes on
 
     /desktop/lipstick-jolla-home/aux_display_view
 
-Your choices, and which notifications you have already seen, are kept under `/apps/callbackapps/frontscreen/`. That list holds numbers and times, never what a message says. The app does not use the internet.
+Your choices, and which notifications you have already seen, are kept under `/apps/callbackapps/frontscreen/`. That list holds numbers and times, never what a message says. The app does not use the internet. It shows a cover only if the app that is playing has one stored on the phone.
 
 It also adds one small sandbox rule, `/etc/sailjail/permissions/harbour-frontscreen.profile`. It lets the app read the folder with the phone's own front screen, so that it can preview it. Uninstalling removes the rule.
 
@@ -69,7 +75,7 @@ Uninstalling puts that setting back. If the front screen is ever blank, install 
 
 ## Make your own style
 
-Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, and `when.js` writes the clock and date. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
+Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
 
 ## Build
 

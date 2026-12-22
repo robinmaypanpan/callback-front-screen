@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // a disk directory.
 Panel {
     id: p
+    playScreen: Component { PlayDirectory { panel: p } }
     color: screenBlue
     DotText { x: 4; y: 5; color: p.lightBlue; text: "LOAD\"$\",8" }
     Rectangle { x: 20; y: 19; width: 108; height: 10; color: p.lightBlue }

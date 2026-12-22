@@ -1,0 +1,3 @@
+module Amber.Mpris
+MprisController 1.0 MprisController.qml
+singleton Mpris 1.0 Mpris.qml

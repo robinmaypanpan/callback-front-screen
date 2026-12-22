@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // the start-up screen, border and all.
 Panel {
     id: p
+    playScreen: Component { PlayReady { panel: p } }
     color: lightBlue
     Rectangle { x: 6; y: 8; width: 116; height: 144; color: p.screenBlue }
     DotText { x: 12; y: 13; color: p.lightBlue; text: "CALLBACK 8020" }

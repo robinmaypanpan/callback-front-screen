@@ -1,5 +1,5 @@
 Name:       harbour-frontscreen
-Version:    0.8.2
+Version:    0.9
 Release:    2
 Summary:    Style and animations for the front screen
 License:    MIT

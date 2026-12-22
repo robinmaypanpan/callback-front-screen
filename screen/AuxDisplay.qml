@@ -22,6 +22,7 @@ Rectangle {
                                    raster: "StyleRaster.qml", maze: "StyleMaze.qml", adventure: "StyleAdventure.qml",
                                    scores: "StyleScores.qml", desktop: "StyleDesktop.qml" })
     readonly property var feed: feedLoader.status === Loader.Ready ? feedLoader.item : null
+    readonly property var player: playerLoader.status === Loader.Ready ? playerLoader.item : null
     readonly property bool privacy: AccessPolicy.privacyModeActive
     readonly property bool twelveHour: timeFormat.value === "12"
     readonly property date now: clock.time
@@ -34,6 +35,8 @@ Rectangle {
     ConfigurationValue { id: calls; key: root.keys + "calls"; defaultValue: "loading" }
     ConfigurationValue { id: cursor; key: root.keys + "cursor"; defaultValue: "on" }
     ConfigurationValue { id: stripes; key: root.keys + "stripes"; defaultValue: "still" }
+    ConfigurationValue { id: tint; key: root.keys + "tint"; defaultValue: "c64" }
+    ConfigurationValue { id: music; key: root.keys + "music"; defaultValue: "on" }
     ConfigurationValue { id: maze; key: root.keys + "maze"; defaultValue: "moving" }
     ConfigurationValue { id: zero; key: root.keys + "zero"; defaultValue: "" }
     ConfigurationValue { id: dateOrder; key: root.keys + "date"; defaultValue: "day" }
@@ -51,6 +54,7 @@ Rectangle {
 
     // On its own, so that a problem with it leaves the clock working.
     Loader { id: feedLoader; source: "TextFeed.qml" }
+    Loader { id: playerLoader; active: music.value !== "off"; source: "Player.qml"; onLoaded: item.awake = Qt.binding(function() { return root.awake }) }
 
     Loader {
         id: panel
@@ -61,6 +65,14 @@ Rectangle {
             p.lit = Qt.binding(function() { return root.awake && !root.ringing })
             p.blink = Qt.binding(function() { return cursor.value === "on" })
             p.flow = Qt.binding(function() { return stripes.value === "moving" })
+            p.onPanel = true
+            p.tint = Qt.binding(function() { return String(tint.value) })
+            p.music = Qt.binding(function() { return !!root.player && root.player.active })
+            p.song = Qt.binding(function() { return root.player ? root.player.title : "" })
+            p.artist = Qt.binding(function() { return root.player ? root.player.artist : "" })
+            p.cover = Qt.binding(function() { return root.player ? root.player.cover : "" })
+            p.elapsed = Qt.binding(function() { return root.player ? root.player.elapsed : 0 })
+            p.length = Qt.binding(function() { return root.player ? root.player.length : 0 })
             p.draws = Qt.binding(function() { return maze.value !== "still" })
             p.time = Qt.binding(function() { return When.time(root.now, root.twelveHour, zero.value) })
             p.ampm = Qt.binding(function() { return When.ampm(root.now, root.twelveHour) })
@@ -88,6 +100,8 @@ Rectangle {
             callerNumber: root.callerNumber
             callerName: root.callerName
             back: panel.item.color === Qt.rgba(0, 0, 0, 1) ? "black" : panel.item.screenBlue
+            ink: style.value === "" || style.value === "blue" ? panel.item.ink : "white"
+            accent: style.value === "" || style.value === "blue" ? panel.item.accent : "#f5c000"
             soft: panel.item.lightBlue
             stripes: panel.item.stripes
             mode: calls.value
@@ -98,6 +112,7 @@ Rectangle {
     ConfigurationValue { id: state_; key: root.keys + "state" }
     readonly property string report: "style=" + style.value + " panel=" + panel.status + " feed=" + feedLoader.status
                                      + " lit=" + lit + " ringing=" + ringing + " texts=" + (feed ? feed.texts : -1)
+                                     + " player=" + playerLoader.status + " music=" + (player ? player.active + "," + (player.cover !== "") + "," + player.length : "")
     onReportChanged: state_.value = report
     Component.onCompleted: state_.value = report
 }

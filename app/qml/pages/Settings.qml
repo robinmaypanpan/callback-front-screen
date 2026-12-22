@@ -15,6 +15,8 @@ Item {
     property alias cursor: cursorKey.value
     property alias stripes: stripesKey.value
     property alias maze: mazeKey.value
+    property alias tint: tintKey.value
+    property alias music: musicKey.value
     // An empty style means blue; a default of "blue" would turn into a color.
     ConfigurationValue { id: styleKey; key: base + "style"; defaultValue: "" }
     ConfigurationValue { id: zeroKey; key: base + "zero"; defaultValue: "" }
@@ -24,6 +26,8 @@ Item {
     ConfigurationValue { id: viewKey; key: "/desktop/lipstick-jolla-home/aux_display_view"; defaultValue: "" }
     ConfigurationValue { id: callsKey; key: base + "calls"; defaultValue: "loading" }
     ConfigurationValue { id: cursorKey; key: base + "cursor"; defaultValue: "on" }
+    ConfigurationValue { id: tintKey; key: base + "tint"; defaultValue: "c64" }
+    ConfigurationValue { id: musicKey; key: base + "music"; defaultValue: "on" }
     ConfigurationValue { id: mazeKey; key: base + "maze"; defaultValue: "moving" }
     ConfigurationValue { id: stripesKey; key: base + "stripes"; defaultValue: "still" }
 }

@@ -5,9 +5,19 @@ var glyphs = {" ":"0000000000000000","!":"1818181800001800","\"":"66666600000000
 
 function glyph(c) { return glyphs[c] || glyphs["?"]; }
 
+// Letters with accents lose them, and curly punctuation goes straight.
+var SAME = { A: "ÀÁÂÃÄÅĀĂĄ", C: "ÇĆČ", D: "ĎÐ", E: "ÈÉÊËĒĘĚ", G: "Ğ", I: "ÌÍÎÏĪİ", L: "Ł", N: "ÑŃŇ", O: "ÒÓÔÕÖØŌŐ", R: "Ř", S: "ŚŞŠ", T: "Ť", U: "ÙÚÛÜŪŮŰ", Y: "ÝŸ", Z: "ŹŻŽ",
+             a: "àáâãäåāăą", c: "çćč", d: "ďð", e: "èéêëēęě", g: "ğ", i: "ìíîïīı", l: "ł", n: "ñńň", o: "òóôõöøōő", r: "ř", s: "śşš", t: "ť", u: "ùúûüūůű", y: "ýÿ", z: "źżž",
+             "'": "‘’´", "\"": "“”„", "-": "–—‐‑", "...": "…", ss: "ß", AE: "Æ", ae: "æ", OE: "Œ", oe: "œ" };
+var _same = null;
+function ascii(text) {
+    if (!_same) { _same = {}; for (var k in SAME) for (var i = 0; i < SAME[k].length; ++i) _same[SAME[k].charAt(i)] = k; }
+    return text.replace(/[^\x00-\x7f]/g, function(c) { return _same[c] || c; });
+}
+
 // Emoji and other characters outside the table become one "?" each.
 function plain(text) {
-    return String(text).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "?").replace(/[\uFE0F\u200D]/g, "").replace(/\s+/g, " ").trim();
+    return ascii(String(text)).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "?").replace(/[\uFE0F\u200D]/g, "").replace(/\s+/g, " ").trim();
 }
 
 // Breaks text into at most `lines` lines of `cols` characters.

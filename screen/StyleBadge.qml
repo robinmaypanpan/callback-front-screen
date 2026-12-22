@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // the phone's own menu lettering and the badge's stripes, on black.
 Panel {
     id: p
+    playScreen: Component { PlayBadge { panel: p } }
     color: "black"
     Signal { x: 6; y: 6; bars: p.bars; color: "#d8d8d8" }
     Text { anchors.right: parent.right; anchors.rightMargin: 6; y: 3; color: "#d8d8d8"; font.family: "Microgramma Becker Med Extd"; font.pixelSize: 11; text: p.battery + "%" }

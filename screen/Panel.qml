@@ -1,4 +1,5 @@
 import QtQuick 2.6
+import "when.js" as When
 
 // What every front panel shows; the previews and the phone fill these in.
 Rectangle {
@@ -20,15 +21,32 @@ Rectangle {
     property string message
     property var list: []         // the newest three: { who, at }
     readonly property bool hasText: texts > 0
+    // Music and other audio; a waiting message comes first.
+    property bool music
+    property string song
+    property string artist
+    property string cover
+    property int elapsed          // seconds
+    property int length           // seconds, 0 if not known
+    property bool onPanel         // on the front screen itself, not a preview
+    property Component playScreen
+    readonly property bool playing: music && !hasText && playScreen !== null
+    readonly property real progress: length > 0 ? Math.min(1, elapsed / length) : 0
+    readonly property string playedText: When.length(elapsed)
+    readonly property string lengthText: When.length(length)
+    property string tint: "c64"   // Classic C64's colors
     // Dark on purpose: the panel shows dark blue far brighter than a PC does.
-    readonly property color screenBlue: "#100e30"
-    readonly property color lightBlue: "#7c78f0"
+    property color screenBlue: "#100e30"
+    property color lightBlue: "#7c78f0"
+    property color ink: "white"
+    property color accent: "#f5c000"
     readonly property var stripes: ["#eb0000", "#ff6800", "#f5c000", "#00c000", "#00a0fb"]
     width: 128
     height: 160
     clip: true
     onBlinkChanged: cursorOn = true
     onFlowChanged: shift = 0
+    Loader { z: 1; anchors.fill: parent; sourceComponent: panel.playing ? panel.playScreen : null }
     // Only while lit, to spare the battery.
     Timer { interval: 330; repeat: true; running: panel.lit && panel.blink; onTriggered: panel.cursorOn = !panel.cursorOn }
     Timer { interval: 180; repeat: true; running: panel.lit && panel.flow; onTriggered: panel.shift = (panel.shift + 4) % 5 }

@@ -23,3 +23,9 @@ function day(date, order) {
     var d = two(date.getDate()), m = MONTHS[date.getMonth()];
     return DAYS[date.getDay()] + " " + (order === "month" ? m + " " + d : d + " " + m);
 }
+
+// A track's length or position: 3:52, or 1:03:52.
+function length(s) {
+    var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    return (h ? h + ":" + two(m) : m) + ":" + two(Math.floor(s) % 60);
+}

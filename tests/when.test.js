@@ -17,3 +17,6 @@ test('date', () => {
     assert.equal(w.day(at(1, 1), 'day'), 'TUE 22 DEC'); assert.equal(w.day(at(1, 1), 'month'), 'TUE DEC 22');
     assert.equal(w.day(new Date(2026, 0, 3), 'month'), 'SAT JAN 03');
 });
+test('track lengths', () => {
+    assert.equal(w.length(232), '3:52'); assert.equal(w.length(5), '0:05'); assert.equal(w.length(3832), '1:03:52');
+});

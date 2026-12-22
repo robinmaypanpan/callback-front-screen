@@ -8,6 +8,8 @@ Item {
     property string callerName
     property color back
     property color soft
+    property color ink: "white"
+    property color accent: "#f5c000"
     property var stripes
     property string mode: "loading"   // see CallBars
     property bool running: true
@@ -18,7 +20,7 @@ Item {
     DotText {
         readonly property string who: call.callerName !== "" ? call.callerName : call.callerNumber !== "" ? "UNKNOWN" : "WITHHELD"
         readonly property bool big: who.length <= 6
-        x: 12; y: 61; color: "white"; dotW: big ? 2 : 1; dotH: big ? 3 : 2; text: Dots.wrap(who.toUpperCase(), big ? 6 : 13, 2)
+        x: 12; y: 61; color: call.ink; dotW: big ? 2 : 1; dotH: big ? 3 : 2; text: Dots.wrap(who.toUpperCase(), big ? 6 : 13, 2)
     }
-    DotText { x: 12; y: 107; color: "#f5c000"; text: call.callerNumber.slice(-13) }
+    DotText { x: 12; y: 107; color: call.accent; text: call.callerNumber.slice(-13) }
 }

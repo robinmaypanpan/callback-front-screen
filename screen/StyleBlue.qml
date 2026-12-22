@@ -1,10 +1,26 @@
 import QtQuick 2.6
 import "dots.js" as Dots
 
-// The candidate: C64 screen, big clock, and the newest unread text.
+// Classic C64: C64 screen, big clock, and the newest unread text.
 Panel {
     id: p
+    playScreen: Component { PlayBlue { panel: p } }
     color: screenBlue
+    // screen, lettering, clock and message, sender. Not color names, which QML
+    // would turn into colors.
+    readonly property var tints: ({
+        c64: ["#100e30", "#7c78f0", "#ffffff", "#f5c000"],
+        c128: ["#000000", "#38c828", "#c8ffb0", "#f5c000"],
+        amber: ["#000000", "#ff7800", "#ffb800", "#ffffff"],
+        ruby: ["#280000", "#ff5038", "#ffffff", "#f5c000"],
+        plum: ["#180028", "#b060f0", "#ffffff", "#f5c000"],
+        vic: ["#ffffff", "#0008a0", "#000050", "#b00000"]
+    })
+    readonly property var colors: tints[tint] || tints.c64
+    screenBlue: colors[0]
+    lightBlue: colors[1]
+    ink: colors[2]
+    accent: colors[3]
 
     // Status line
     Rectangle { width: 128; height: 14; color: p.lightBlue }
@@ -15,11 +31,11 @@ Panel {
     // Clock
     DotText {
         visible: !p.hasText
-        anchors.horizontalCenter: parent.horizontalCenter; y: 38; color: "white"; dotW: 3; dotH: 6; text: p.time
+        anchors.horizontalCenter: parent.horizontalCenter; y: 38; color: p.ink; dotW: 3; dotH: 6; text: p.time
     }
     DotText {
         visible: p.hasText
-        anchors.horizontalCenter: parent.horizontalCenter; y: 20; color: "white"; dotW: 2; dotH: 3; text: p.time
+        anchors.horizontalCenter: parent.horizontalCenter; y: 20; color: p.ink; dotW: 2; dotH: 3; text: p.time
     }
     Stripes { y: p.hasText ? 48 : 101; width: 128; thick: p.hasText ? 1 : 2; gap: p.hasText ? 0 : 1; colors: p.stripes; shift: p.shift }
 
@@ -35,8 +51,8 @@ Panel {
     // Newest text
     Item {
         visible: p.hasText
-        DotText { x: 4; y: 59; color: "#f5c000"; text: Dots.plain(p.sender).slice(0, p.texts > 1 ? 11 : 15).toUpperCase() }
+        DotText { x: 4; y: 59; color: p.accent; text: Dots.plain(p.sender).slice(0, p.texts > 1 ? 11 : 15).toUpperCase() }
         DotText { visible: p.texts > 1; x: 125 - width; y: 59; color: p.lightBlue; text: "+" + (p.texts - 1) }
-        DotText { x: 4; y: 73; color: "white"; lineGap: 3; text: Dots.wrap(p.message, 15, 7) }
+        DotText { x: 4; y: 73; color: p.ink; lineGap: 3; text: Dots.wrap(p.message, 15, 7) }
     }
 }

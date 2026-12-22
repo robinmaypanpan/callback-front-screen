@@ -18,7 +18,7 @@ Page {
     property int row: 0
     readonly property var conf: settings.item
     // What the previews show, and what the front screen has now.
-    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", maze: "moving", zero: "hide", date: "day" })
+    property var draft: ({ style: "blue", calls: "loading", cursor: "on", stripes: "still", maze: "moving", tint: "c64", music: "on", zero: "hide", date: "day" })
     property var saved: draft
     readonly property string ours: String(Qt.resolvedUrl("../v" + Version.V + "/AuxDisplay.qml")).replace(/^file:\/\//, "")
     readonly property string original: "/usr/share/feature-commodore/auxdisplay/AuxDisplay.qml"
@@ -35,18 +35,22 @@ Page {
               labels: [Str.S.frontStyleBadge, Str.S.frontStyleBlue, Str.S.frontStyleRaster, Str.S.frontStyleMaze, Str.S.frontStyleReady, Str.S.frontStyleDirectory,
                        Str.S.frontStyleAdventure, Str.S.frontStyleScores, Str.S.frontStyleDesktop, Str.S.frontStyleOriginal] }
         ]
+        if (look === "blue") out.push({ sub: true, key: "tint", name: Str.S.frontTint, values: ["c64", "c128", "amber", "ruby", "plum", "vic"],
+              labels: [Str.S.frontTintC64, Str.S.frontTintC128, Str.S.frontTintAmber, Str.S.frontTintRuby, Str.S.frontTintPlum, Str.S.frontTintVic] })
         if (hasStripes) out.push({ sub: true, key: "stripes", name: Str.S.frontStripes, values: ["still", "moving"], labels: [Str.S.frontStripesStill, Str.S.frontStripesMoving] })
         if (hasCursor) out.push({ sub: true, key: "cursor", name: look === "scores" ? Str.S.frontCoin : Str.S.frontCursor, values: ["on", "off"], labels: [Str.S.frontCursorOn, Str.S.frontCursorOff] })
         if (isOurs && look === "maze") out.push({ sub: true, key: "maze", name: Str.S.frontMaze, values: ["moving", "still"], labels: [Str.S.frontMazeMoving, Str.S.frontMazeStill] })
         if (isOurs) {
             out.push({ heading: Str.S.frontGeneral, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
                        labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
+            out.push({ sub: true, key: "music", name: Str.S.frontMusic, values: ["on", "off"], labels: [Str.S.frontMusicOn, Str.S.frontMusicOff] })
             out.push({ sub: true, key: "date", name: Str.S.frontDate, values: ["day", "month"], labels: [Str.S.frontDateDay, Str.S.frontDateMonth] })
             out.push({ sub: true, key: "zero", name: Str.S.frontZero, values: ["show", "hide"], labels: [Str.S.frontZeroShow, Str.S.frontZeroHide] })
         }
         return out
     }
     readonly property bool onCalls: rows[row] ? rows[row].key === "calls" : false
+    readonly property bool onMusic: rows[row] ? rows[row].key === "music" : false
 
     // A morning time, so that every choice shows.
     readonly property date sample: new Date(2026, 11, 22, 9, 12)
@@ -56,7 +60,7 @@ Page {
         var installed = /\/(harbour-frontscreen|callbackapps-front)\//.test(conf.view)
         // A style that has since been dropped shows as blue on the front screen.
         var style = rows[0].values.indexOf(conf.style) >= 0 ? conf.style : "blue"
-        saved = { style: installed ? style : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes, maze: conf.maze,
+        saved = { style: installed ? style : "commodore", calls: conf.calls, cursor: conf.cursor, stripes: conf.stripes, maze: conf.maze, tint: conf.tint, music: conf.music,
                   date: conf.date,
                   zero: conf.zero || (conf.phoneHours === "12" ? "hide" : "show") }
         draft = saved
@@ -134,9 +138,15 @@ Page {
                                 item.time = Qt.binding(function () { return When.time(page.sample, page.twelve, page.draft.zero) })
                                 item.ampm = Qt.binding(function () { return When.ampm(page.sample, page.twelve) })
                                 item.date = Qt.binding(function () { return When.day(page.sample, page.draft.date) })
-                                if (index === 1) { item.texts = 1; item.sender = Str.S.frontSampleName; item.message = Str.S.frontSampleText }
+                                item.tint = Qt.binding(function () { return page.draft.tint })
+                                if (index === 1) {
+                                    // The second box shows a message, or audio while that setting is picked.
+                                    item.music = Qt.binding(function () { return page.onMusic && page.draft.music === "on" })
+                                    item.song = Str.S.frontSampleSong; item.artist = Str.S.frontSampleArtist
+                                    item.cover = "sample"; item.length = 232; item.elapsed = 98
+                                }
+                                if (index === 1) { item.texts = Qt.binding(function () { return item.music ? 0 : page.look === "scores" ? 3 : 1 }); item.sender = Str.S.frontSampleName; item.message = Str.S.frontSampleText }
                                 if (index === 1 && page.look === "scores") {
-                                    item.texts = 3
                                     item.list = Qt.binding(function () {
                                         return [[Str.S.frontSampleName, 12], [Str.S.frontSampleName2, 5], [Str.S.frontSampleName3, 1]].map(function (e) {
                                             return { who: e[0], at: When.time(new Date(2026, 11, 22, 9, e[1]), page.twelve, page.draft.zero) }
@@ -167,6 +177,10 @@ Page {
                                 item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
                                 item.stripes = design.item.stripes
                                 item.soft = design.item.lightBlue
+                                if (page.look === "blue") {
+                                    item.ink = Qt.binding(function () { return design.item.ink })
+                                    item.accent = Qt.binding(function () { return design.item.accent })
+                                }
                                 item.back = design.item.color === Qt.rgba(0, 0, 0, 1) ? "black" : design.item.screenBlue
                                 item.mode = Qt.binding(function () { return page.draft.calls })
                                 item.running = Qt.binding(function () { return page.status === PageStatus.Active && Qt.application.active })

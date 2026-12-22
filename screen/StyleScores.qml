@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // An arcade machine waiting for a coin; the score table is who has written.
 Panel {
     id: p
+    playScreen: Component { PlayScores { panel: p } }
     color: "black"
     readonly property var table: list.length ? list : [{ who: sender, at: "" }]
     DotText { x: 4; y: 5; color: p.stripes[0]; text: "1UP" }
