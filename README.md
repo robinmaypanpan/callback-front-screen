@@ -16,7 +16,7 @@ Front screens for the Commodore Callback 8020, in three collections, and an app 
 - Alarms and timers light up the front screen until you stop them
 - A charging screen while the phone is plugged in, and a warning at 15% battery
 - Incoming calls fill the screen, each style in its own way
-- Go back to Commodore's original screen at any time
+- Go back to the Callback's original screen at any time
 
 I made this to be very simple: A single native Sailfish app with no extra helpers or PC programs or anything.
 
