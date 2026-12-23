@@ -14,7 +14,7 @@ The stripes from the Commodore badge, in the phone's own lettering. The stripes 
 
 | Alarm | Timer | Charging | Low battery |
 |---|---|---|---|
-| ![Rainbow: alarm](gallery/rainbow/alarm.gif) | ![Rainbow: timer](gallery/rainbow/timer.gif) | ![Rainbow: charging](gallery/rainbow/charging.gif) | ![Rainbow: low battery](gallery/rainbow/low.gif) |
+| ![Rainbow: alarm](gallery/rainbow/alarm.gif) | ![Rainbow: timer](gallery/rainbow/timer.gif) | ![Rainbow: charging](gallery/rainbow/charging.gif) | ![Rainbow: low battery](gallery/rainbow/low.png) |
 
 ## Classic C64
 
@@ -42,7 +42,7 @@ Shaded color bars, like a C64 demo. They swing behind the bell when an alarm goe
 
 | Alarm | Timer | Charging | Low battery |
 |---|---|---|---|
-| ![Raster bars: alarm](gallery/raster-bars/alarm.gif) | ![Raster bars: timer](gallery/raster-bars/timer.gif) | ![Raster bars: charging](gallery/raster-bars/charging.gif) | ![Raster bars: low battery](gallery/raster-bars/low.gif) |
+| ![Raster bars: alarm](gallery/raster-bars/alarm.gif) | ![Raster bars: timer](gallery/raster-bars/timer.gif) | ![Raster bars: charging](gallery/raster-bars/charging.gif) | ![Raster bars: low battery](gallery/raster-bars/low.png) |
 
 ## Maze
 
@@ -54,7 +54,7 @@ The famous one-line maze program. It draws itself, or stands still. The maze lig
 
 | Alarm | Timer | Charging | Low battery |
 |---|---|---|---|
-| ![Maze: alarm](gallery/maze/alarm.gif) | ![Maze: timer](gallery/maze/timer.gif) | ![Maze: charging](gallery/maze/charging.gif) | ![Maze: low battery](gallery/maze/low.gif) |
+| ![Maze: alarm](gallery/maze/alarm.gif) | ![Maze: timer](gallery/maze/timer.gif) | ![Maze: charging](gallery/maze/charging.gif) | ![Maze: low battery](gallery/maze/low.png) |
 
 ## Start-up
 
@@ -102,7 +102,7 @@ An arcade screen. Your three newest notifications are the high scores, and the b
 
 | Clock | Notification | Incoming call | Playing audio |
 |---|---|---|---|
-| ![High scores: clock](gallery/high-scores/clock.gif) | ![High scores: notification](gallery/high-scores/message.gif) | ![High scores: incoming call](gallery/high-scores/call.gif) | ![High scores: playing audio](gallery/high-scores/audio.gif) |
+| ![High scores: clock](gallery/high-scores/clock.gif) | ![High scores: notification](gallery/high-scores/message.png) | ![High scores: incoming call](gallery/high-scores/call.gif) | ![High scores: playing audio](gallery/high-scores/audio.gif) |
 
 | Alarm | Timer | Charging | Low battery |
 |---|---|---|---|
@@ -114,11 +114,11 @@ Black and white windows, like the C64's desktop in GEOS.
 
 | Clock | Notification | Incoming call | Playing audio |
 |---|---|---|---|
-| ![Desktop: clock](gallery/desktop/clock.gif) | ![Desktop: notification](gallery/desktop/message.gif) | ![Desktop: incoming call](gallery/desktop/call.gif) | ![Desktop: playing audio](gallery/desktop/audio.gif) |
+| ![Desktop: clock](gallery/desktop/clock.png) | ![Desktop: notification](gallery/desktop/message.png) | ![Desktop: incoming call](gallery/desktop/call.gif) | ![Desktop: playing audio](gallery/desktop/audio.gif) |
 
 | Alarm | Timer | Charging | Low battery |
 |---|---|---|---|
-| ![Desktop: alarm](gallery/desktop/alarm.gif) | ![Desktop: timer](gallery/desktop/timer.gif) | ![Desktop: charging](gallery/desktop/charging.gif) | ![Desktop: low battery](gallery/desktop/low.gif) |
+| ![Desktop: alarm](gallery/desktop/alarm.gif) | ![Desktop: timer](gallery/desktop/timer.png) | ![Desktop: charging](gallery/desktop/charging.gif) | ![Desktop: low battery](gallery/desktop/low.png) |
 
 ## The call animations
 
