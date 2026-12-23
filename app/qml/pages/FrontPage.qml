@@ -18,7 +18,7 @@ Page {
     property int row: 0
     readonly property var conf: settings.item
     // What the previews show, and what the front screen has now.
-    property var draft: ({ style: "blue", calls: "loading", maze: "moving", tint: "c64", music: "on", messages: "full", charging: "on", zero: "hide", date: "day",
+    property var draft: ({ style: "blue", calls: "loading", maze: "moving", tint: "c64", music: "on", messages: "full", charging: "on", alarms: "on", zero: "hide", date: "day",
                            stripes_badge: "still", stripes_blue: "still", stripes_raster: "still", cursor_blue: "on", cursor_ready: "on", cursor_directory: "on", cursor_adventure: "on", cursor_scores: "on" })
     property var saved: draft
     readonly property string ours: String(Qt.resolvedUrl("../v" + Version.V + "/AuxDisplay.qml")).replace(/^file:\/\//, "")
@@ -44,6 +44,7 @@ Page {
         if (isOurs) {
             out.push({ heading: Str.S.frontEvents, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
                        labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
+            out.push({ sub: true, key: "alarms", name: Str.S.frontAlarms, values: ["on", "off"], labels: [Str.S.frontAlarmsOn, Str.S.frontAlarmsOff] })
             out.push({ sub: true, key: "music", name: Str.S.frontMusic, values: ["on", "off"], labels: [Str.S.frontMusicOn, Str.S.frontMusicOff] })
             out.push({ sub: true, key: "charging", name: Str.S.frontPower, values: ["on", "off"], labels: [Str.S.frontPowerOn, Str.S.frontPowerOff] })
             out.push({ heading: Str.S.frontGeneral, sub: true, key: "messages", name: Str.S.frontMessages, values: ["full", "sender", "hidden"], labels: [Str.S.frontMessagesFull, Str.S.frontMessagesSender, Str.S.frontMessagesHidden] })
@@ -53,6 +54,7 @@ Page {
         return out
     }
     readonly property bool onCalls: rows[row] ? rows[row].key === "calls" : false
+    readonly property bool onAlarms: rows[row] ? rows[row].key === "alarms" : false
     readonly property bool onPower: rows[row] ? rows[row].key === "charging" : false
     readonly property bool onMusic: rows[row] ? rows[row].key === "music" : false
 
@@ -64,7 +66,7 @@ Page {
         var installed = /\/(harbour-frontscreen|callbackapps-front)\//.test(conf.view)
         // A style that has since been dropped shows as blue on the front screen.
         var style = rows[0].values.indexOf(conf.style) >= 0 ? conf.style : "blue"
-        saved = { style: installed ? style : "commodore", calls: conf.calls, maze: conf.maze, tint: conf.tint, music: conf.music, messages: conf.messages, charging: conf.charging,
+        saved = { style: installed ? style : "commodore", calls: conf.calls, maze: conf.maze, tint: conf.tint, music: conf.music, messages: conf.messages, charging: conf.charging, alarms: conf.alarms,
                   stripes_badge: conf.stripes_badge, stripes_blue: conf.stripes_blue, stripes_raster: conf.stripes_raster, cursor_blue: conf.cursor_blue, cursor_ready: conf.cursor_ready, cursor_directory: conf.cursor_directory, cursor_adventure: conf.cursor_adventure, cursor_scores: conf.cursor_scores,
                   date: conf.date,
                   zero: conf.zero || (conf.phoneHours === "12" ? "hide" : "show") }
@@ -149,6 +151,10 @@ Page {
                                     item.music = Qt.binding(function () { return page.onMusic && page.draft.music === "on" })
                                     item.song = Str.S.frontSampleSong; item.artist = Str.S.frontSampleArtist
                                     item.cover = "sample"; item.length = 232; item.elapsed = 98
+                                }
+                                if (index === 1) {
+                                    item.alarm = Qt.binding(function () { return page.onAlarms && page.draft.alarms === "on" })
+                                    item.alarmTitle = Qt.binding(function () { return page.draft.messages === "hidden" ? "" : Str.S.frontSampleAlarm })
                                 }
                                 if (index === 1) { item.charging = Qt.binding(function () { return page.onPower && page.draft.charging === "on" })
                                     item.texts = Qt.binding(function () { return item.music || item.charging ? 0 : page.look === "scores" ? 3 : 1 }); 

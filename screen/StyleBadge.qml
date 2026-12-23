@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // the phone's own menu lettering and the badge's stripes, on black.
 Panel {
     id: p
+    alarmScreen: Component { AlarmBadge { panel: p } }
     chargeScreen: Component { ChargeBadge { panel: p } }
     playScreen: Component { PlayBadge { panel: p } }
     color: "black"

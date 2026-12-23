@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // a disk directory.
 Panel {
     id: p
+    alarmScreen: Component { AlarmDirectory { panel: p } }
     chargeScreen: Component { ChargeDirectory { panel: p } }
     playScreen: Component { PlayDirectory { panel: p } }
     color: screenBlue

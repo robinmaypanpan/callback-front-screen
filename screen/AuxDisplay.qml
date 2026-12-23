@@ -46,6 +46,7 @@ Rectangle {
     ConfigurationValue { id: tint; key: root.keys + "tint"; defaultValue: "c64" }
     ConfigurationValue { id: music; key: root.keys + "music"; defaultValue: "on" }
     ConfigurationValue { id: power; key: root.keys + "charging"; defaultValue: "on" }
+    ConfigurationValue { id: alarms; key: root.keys + "alarms"; defaultValue: "on" }
     ConfigurationValue { id: messages; key: root.keys + "messages"; defaultValue: "full" }
     ConfigurationValue { id: maze; key: root.keys + "maze"; defaultValue: "moving" }
     ConfigurationValue { id: zero; key: root.keys + "zero"; defaultValue: "" }
@@ -76,11 +77,17 @@ Rectangle {
     function light() {
         try { if (typeof privacyWake !== "undefined") privacyWake.restart() } catch (e) { console.warn("can't light the display:", e) }
     }
+
+    // An alarm keeps the display lit until it is snoozed or stopped. A call does that itself.
+    readonly property var ringer: ringerLoader.status === Loader.Ready ? ringerLoader.item : null
+    readonly property bool alarm: !!ringer && ringer.ringing
+    Timer { interval: 6000; repeat: true; triggeredOnStart: true; running: root.alarm && !root.ringing; onTriggered: root.light() }
     SimManager { id: sims }
     OfonoNetworkRegistration { id: network; modemPath: sims.activeModem }
 
     // On its own, so that a problem with it leaves the clock working.
     Loader { id: feedLoader; source: "TextFeed.qml" }
+    Loader { id: ringerLoader; active: alarms.value !== "off"; source: "Ringer.qml" }
     Loader { id: playerLoader; active: music.value !== "off"; source: "Player.qml"; onLoaded: item.awake = Qt.binding(function() { return root.awake }) }
 
     Loader {
@@ -101,6 +108,9 @@ Rectangle {
             p.elapsed = Qt.binding(function() { return root.player ? root.player.elapsed : 0 })
             p.length = Qt.binding(function() { return root.player ? root.player.length : 0 })
             p.charging = Qt.binding(function() { return power.value !== "off" && batteryStatus.chargerStatus === BatteryStatus.Connected })
+            p.alarm = Qt.binding(function() { return root.alarm })
+            p.alarmKind = Qt.binding(function() { return root.ringer ? root.ringer.kind : "clock" })
+            p.alarmTitle = Qt.binding(function() { return root.ringer && root.detail !== "hidden" ? root.ringer.title : "" })
             p.arrived = Qt.binding(function() { return arrival.running })
             p.low = Qt.binding(function() { return batteryStatus.chargerStatus !== BatteryStatus.Connected && batteryStatus.chargePercentage >= 0 && batteryStatus.chargePercentage <= 15 })
             p.draws = Qt.binding(function() { return maze.value !== "still" })
@@ -142,7 +152,7 @@ Rectangle {
     ConfigurationValue { id: state_; key: root.keys + "state" }
     readonly property string report: "style=" + style.value + " panel=" + panel.status + " feed=" + feedLoader.status
                                      + " lit=" + lit + " ringing=" + ringing + " texts=" + (feed ? feed.texts : -1)
-                                     + " charger=" + batteryStatus.chargerStatus + " player=" + playerLoader.status + " music=" + (player ? player.active + "," + (player.cover !== "") + "," + player.length : "")
+                                     + " alarm=" + ringerLoader.status + "," + alarm + " charger=" + batteryStatus.chargerStatus + " player=" + playerLoader.status + " music=" + (player ? player.active + "," + (player.cover !== "") + "," + player.length : "")
     onReportChanged: state_.value = report
     Component.onCompleted: { chargerBefore = charger; state_.value = report }
 }

@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // An arcade machine waiting for a coin; the score table is who has written.
 Panel {
     id: p
+    alarmScreen: Component { AlarmScores { panel: p } }
     chargeScreen: Component { ChargeScores { panel: p } }
     playScreen: Component { PlayScores { panel: p } }
     color: "black"

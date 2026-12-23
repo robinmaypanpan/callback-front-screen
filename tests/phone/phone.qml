@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Policy 1.0
 import Nemo.Configuration 1.0
+import org.nemomobile.lipstick 0.1
 Item {
     id: t
     width: 128; height: 160
@@ -13,7 +14,7 @@ Item {
     function check(name, got, want) { console.warn(JSON.stringify(got) === JSON.stringify(want) ? "ok" : "NOT OK", name, JSON.stringify(got)) }
     function has(o, test) { for (var i = 0; i < o.data.length; ++i) if (test(o.data[i])) return o.data[i]; return null }
     function conf(key, v) { Store.put(root.keys + key, v) }
-    function shown() { return panel.playing ? "audio" : panel.powering ? (panel.low ? "low" : "charging") : panel.hasText ? "message" : "clock" }
+    function shown() { return panel.alarming ? "alarm" : panel.playing ? "audio" : panel.powering ? (panel.low ? "low" : "charging") : panel.hasText ? "message" : "clock" }
     // The home screen's own timer, which lights the display.
     QtObject { id: privacyWake; property int count; function restart() { ++count } }
     Loader { id: l; source: "file:///q/AuxDisplay.qml" }
@@ -68,6 +69,50 @@ Item {
         check("not low", shown(), "clock")
         battery.chargePercentage = -1
         check("level not known", shown(), "clock")
+        // Alarms: due and with their window open, over everything but calls.
+        var ring = root.ringer, layer = Lipstick.compositor.alarmLayer, soon = Math.round(Date.now() / 1000)
+        var clock = has(ring, function(o) { return o.answers !== undefined })
+        conf("messages", "full"); conf("charging", "on"); battery.chargePercentage = 62
+        clock.answers = { get_attributes_by_cookie: { type: "clock", TITLE: "Gym" } }
+        clock.alarm_triggers_changed({ 7: soon + 3600 })
+        clock.alarm_triggers_changed({})
+        layer.window = t
+        check("an alarm switched off early, some other window", [shown(), ring.ringing], ["clock", false])
+        layer.window = null
+        clock.alarm_triggers_changed({ 7: soon })
+        clock.alarm_triggers_changed({ 7: soon + 86400 })
+        check("due, no window yet", shown(), "clock")
+        layer.window = t
+        check("alarm", [shown(), panel.alarmKind, panel.alarmTitle], ["alarm", "clock", "Gym"])
+        conf("messages", "hidden")
+        check("alarm, no details", [panel.alarmTitle, panel.alarmWord], ["", "Alarm"])
+        conf("messages", "full")
+        battery.chargerStatus = 1
+        check("plugging in doesn't cover it", shown(), "alarm")
+        battery.chargerStatus = 0
+        layer.window = null
+        check("snoozed", shown(), "clock")
+        clock.answers = { get_attributes_by_cookie: { type: "countdown" } }
+        clock.alarm_triggers_changed({ 7: soon + 86400, 8: soon })
+        layer.window = t; layer.callWindow = true
+        clock.alarm_triggers_changed({ 7: soon + 86400 })
+        check("a call's window is no alarm", shown(), "clock")
+        layer.callWindow = false
+        check("timer, once the call is over", [shown(), panel.alarmKind, panel.alarmTitle], ["alarm", "timer", ""])
+        conf("alarms", "off")
+        check("alarms hidden", shown(), "clock")
+        layer.window = null; conf("alarms", "on")
+        later2.start() } }
+    // It lights the display, and stops asking once it is over.
+    property int lights
+    Timer { id: later2; interval: 100; onTriggered: {
+        lights = privacyWake.count
+        var ring = root.ringer
+        ring.ringing = true; lit1.start() } }
+    Timer { id: lit1; interval: 100; onTriggered: {
+        check("an alarm lights up", privacyWake.count - lights, 1)
+        root.ringer.ringing = false
+        check("over", shown(), "clock")
         // The old shared settings, then one style's own.
         conf("stripes", "moving"); conf("cursor_raster", "off"); conf("stripes_blue", "still")
         styles.start() } }

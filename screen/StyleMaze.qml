@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // The clock and message over a maze.
 Panel {
     id: p
+    alarmScreen: Component { AlarmMaze { panel: p } }
     chargeScreen: Component { ChargeMaze { panel: p } }
     playScreen: Component { PlayMaze { panel: p } }
     color: screenBlue

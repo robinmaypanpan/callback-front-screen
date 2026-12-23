@@ -4,6 +4,7 @@ import "dots.js" as Dots
 // the start-up screen, border and all.
 Panel {
     id: p
+    alarmScreen: Component { AlarmReady { panel: p } }
     chargeScreen: Component { ChargeReady { panel: p } }
     playScreen: Component { PlayReady { panel: p } }
     color: lightBlue

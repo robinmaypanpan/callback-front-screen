@@ -25,6 +25,7 @@ Item {
     property alias music: musicKey.value
     property alias messages: messagesKey.value
     property alias charging: chargingKey.value
+    property alias alarms: alarmsKey.value
     // An empty style means blue; a default of "blue" would turn into a color.
     ConfigurationValue { id: styleKey; key: base + "style"; defaultValue: "" }
     ConfigurationValue { id: zeroKey; key: base + "zero"; defaultValue: "" }
@@ -36,6 +37,7 @@ Item {
     ConfigurationValue { id: cursorKey; key: base + "cursor"; defaultValue: "on" }
     ConfigurationValue { id: tintKey; key: base + "tint"; defaultValue: "c64" }
     ConfigurationValue { id: chargingKey; key: base + "charging"; defaultValue: "on" }
+    ConfigurationValue { id: alarmsKey; key: base + "alarms"; defaultValue: "on" }
     ConfigurationValue { id: messagesKey; key: base + "messages"; defaultValue: "full" }
     ConfigurationValue { id: musicKey; key: base + "music"; defaultValue: "on" }
     ConfigurationValue { id: mazeKey; key: base + "maze"; defaultValue: "moving" }

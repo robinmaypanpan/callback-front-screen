@@ -40,7 +40,15 @@ Rectangle {
     property bool low             // 15% or less, not plugged in
     property bool arrived         // just plugged in: for a moment, before all but calls
     readonly property bool powering: (arrived || (charging || low) && !hasText && !playing) && chargeScreen !== null
-    readonly property bool covered: playing || powering
+    readonly property bool covered: alarming || playing || powering
+    // An alarm or a timer going off; only calls come first.
+    property bool alarm
+    property string alarmKind: "clock" // clock, timer or event
+    property string alarmTitle         // its name, if it has one
+    property Component alarmScreen
+    readonly property bool alarming: alarm && alarmScreen !== null
+    readonly property string alarmWord: alarmKind === "timer" ? "Timer" : alarmKind === "event" ? "Event" : "Alarm"
+    readonly property bool beat: pulse % 4 < 2 // once a second, never faster
     property int pulse            // moves the charging screens
     // How many of n cells to light: the real level, then one more each beat, and round again.
     function sweep(n) { var on = level(n); return low ? on : on >= n ? n : Math.min(n, on + pulse % (n - on + 4)) }
@@ -58,8 +66,8 @@ Rectangle {
     clip: true
     onBlinkChanged: cursorOn = true
     onFlowChanged: shift = 0
-    Loader { z: 1; anchors.fill: parent; sourceComponent: panel.playing ? panel.playScreen : panel.powering ? panel.chargeScreen : null }
-    Timer { interval: 250; repeat: true; running: panel.lit && panel.powering && panel.battery < 100; onTriggered: ++panel.pulse }
+    Loader { z: 1; anchors.fill: parent; sourceComponent: panel.alarming ? panel.alarmScreen : panel.playing ? panel.playScreen : panel.powering ? panel.chargeScreen : null }
+    Timer { interval: 250; repeat: true; running: panel.lit && (panel.alarming || panel.powering && panel.battery < 100); onTriggered: ++panel.pulse }
     // Only while lit, to spare the battery.
     Timer { interval: 330; repeat: true; running: panel.lit && panel.blink; onTriggered: panel.cursorOn = !panel.cursorOn }
     Timer { interval: 180; repeat: true; running: panel.lit && panel.flow; onTriggered: panel.shift = (panel.shift + 4) % 5 }

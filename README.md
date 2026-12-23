@@ -7,6 +7,7 @@ Commodore 64 style front screens for the Commodore Callback 8020, and an app on 
 - Nine styles: Rainbow, Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
 - Your newest notifications show up on the front screen.
 - Music, podcasts and other audio: the cover, title and artist, drawn to suit each style.
+- Alarms and timers light up the front screen until you stop them
 - A charging screen while the phone is plugged in, and a warning at 15% battery
 - Incoming calls fill the screen with colored bars, like a C64 loading from tape
 - Go back to Commodore's original screen at any time
@@ -25,11 +26,15 @@ While audio is playing:
 
 ![Rainbow, Classic C64, Text adventure and Desktop, each with a cover, a title and an artist](docs/playing.png)
 
+When an alarm goes off:
+
+![Raster bars, Classic C64, Rainbow and High scores with an alarm going off](docs/alarms.gif)
+
 While charging:
 
-![All nine styles charging, each with its own moving battery level](docs/charging.gif)
+![Maze, Raster bars, Rainbow and Text adventure while charging, each with its own moving battery level](docs/charging.gif)
 
-[All nine styles are in the gallery](docs/gallery.md).
+**[See all nine styles in the gallery](docs/gallery.md)**
 
 The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
 
@@ -44,6 +49,7 @@ The default call animation is **Tape loading**: [see it here](docs/tape-loading.
 1. On the phone, open **Settings > Untrusted software** and allow it. This lets you install apps from outside the store.
 2. Get the `.rpm` file into the phone's **Downloads**. By USB: plug the phone into a PC and copy the file to **Downloads**.
 3. Open the file in the phone's file manager and install it.
+4. Find **Front Screen** in your apps and open it. The front screen does not change until you pick a style and press **Save**.
 
 Developer mode and SSH are not needed.
 
@@ -51,19 +57,20 @@ Developer mode and SSH are not needed.
 
 If nothing happens when you open the file, or it won't install, try these in order:
 
-1. **Allow untrusted software.** Open **Settings**, go to the **System** tab, and scroll down to **Security**. Open **Untrusted software** and turn on **Allow untrusted software**. The dot beside it lights up when it is on.
+1. **Check whether it is already installed.** Installing does not open the app or change the front screen. Look for **Front Screen** in your apps, open it, pick a style and press **Save**.
+2. **Allow untrusted software.** Open **Settings**, go to the **System** tab, and scroll down to **Security**. Open **Untrusted software** and turn on **Allow untrusted software**. The dot beside it lights up when it is on.
 
    | Settings > System > Untrusted software | Turned on |
    |---|---|
    | <img src="docs/untrusted-1.jpg" width="240" alt="The System tab of Settings, with Untrusted software selected under Security"> | <img src="docs/untrusted-2.jpg" width="240" alt="The Untrusted software page, with Allow untrusted software turned on"> |
 
-2. **Update the phone.** On the same **System** tab, scroll further down to **Sailfish OS updates** and open it. Press **Options** and choose **Check for update**. If there is one, install it. When the page says **Up to date**, you have the latest version. Front Screen is only tested on the latest version.
+3. **Update the phone.** On the same **System** tab, scroll further down to **Sailfish OS updates** and open it. Press **Options** and choose **Check for update**. If there is one, install it. When the page says **Up to date**, you have the latest version. Front Screen is only tested on the latest version.
 
    | Settings > System > Sailfish OS updates | Up to date |
    |---|---|
    | <img src="docs/update-1.jpg" width="240" alt="The System tab of Settings, with Sailfish OS updates selected"> | <img src="docs/update-2.jpg" width="240" alt="The Sailfish OS updates page, saying Up to date, version 5.3.0.27"> |
 
-3. **Restart the phone.** Once it is back on, wait 30 seconds so that everything can finish starting up. Then open the file again.
+4. **Restart the phone.** Once it is back on, wait 30 seconds so that everything can finish starting up. Then open the file again.
 
 ## Use it
 
@@ -94,7 +101,7 @@ Uninstalling puts that setting back. If the front screen is ever blank, install 
 
 ## Make your own style
 
-Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`, and its charging and low battery screen a third, such as `ChargeBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
+Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, `Ringer.qml` notices alarms, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`, its charging and low battery screen a third, such as `ChargeBadge.qml`, and its alarm screen a fourth, such as `AlarmBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
 
 ## Build
 
@@ -107,6 +114,8 @@ To make a release: raise the version in `app/rpm/harbour-frontscreen.spec`, buil
 ## Thanks
 
 This began with [Callback Front Screen Editor](https://github.com/darkuni/Callback-Front-Screen-Editor) by darkuni, which showed how the front screen can be changed without root. Use that one if you want your own picture behind the clock. None of its code is used here.
+
+The idea for the alarm screen came from [Lights](https://github.com/hozemigel/callback-lights) by hozemigel, which also showed how to notice an alarm. Try it if you want colored lights for each app and person.
 
 ## License
 
