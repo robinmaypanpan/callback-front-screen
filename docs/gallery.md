@@ -2,8 +2,6 @@
 
 [Back to the main page](../README.md)
 
-Everything each style can show, moving as it does on the phone. You choose the style, and what moves, in the app.
-
 [Rainbow](#rainbow) · [Classic C64](#classic-c64) · [Raster bars](#raster-bars) · [Maze](#maze) · [Start-up](#start-up) · [Disk directory](#disk-directory) · [Text adventure](#text-adventure) · [High scores](#high-scores) · [Desktop](#desktop) · [The call animations](#the-call-animations)
 
 ## Rainbow
