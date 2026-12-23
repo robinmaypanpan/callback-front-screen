@@ -1,15 +1,18 @@
 # Callback Front Screen
 
-Commodore 64 style front screens for the Commodore Callback 8020, and an app on the phone to choose between them. The clock, your newest notification, what is playing and incoming calls, in the colors and lettering of a C64.
+Front screens for the Commodore Callback 8020, in three collections, and an app on the phone to choose between them. The clock, your newest notification, what is playing and incoming calls.
 
-![Rainbow, Classic C64, Maze and Desktop, with the clock on top and a message below](docs/styles.png)
+![Side stripes, Classic C64, Disc player and Sunrise, with the clock on top and a message below](docs/styles.png)
 
-- Nine styles: Rainbow, Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop. **[See them all](docs/gallery.md)**
+- Eighteen styles in three collections. **[See them all](docs/gallery.md)**
+  - **8020:** Rainbow, Side stripes and See-through, made to match the phone
+  - **C64:** Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop
+  - **Y2K:** Family PC, Disc player, Camcorder, Fresh air, Sunrise, Night train and Radar rings
 - Your newest notifications show up on the front screen.
 - Music, podcasts and other audio: the cover, title and artist, drawn to suit each style.
 - Alarms and timers light up the front screen until you stop them
 - A charging screen while the phone is plugged in, and a warning at 15% battery
-- Incoming calls fill the screen with colored bars, like a C64 loading from tape
+- Incoming calls fill the screen, each style in its own way
 - Go back to Commodore's original screen at any time
 
 I made this to be very simple: A single native Sailfish app with no extra helpers or PC programs or anything.
@@ -34,9 +37,9 @@ While charging:
 
 ![Maze, Raster bars, Rainbow and Text adventure while charging, each with its own moving battery level](docs/charging.gif)
 
-**[See all nine styles in the gallery](docs/gallery.md)**
+**[See all eighteen styles in the gallery](docs/gallery.md)**
 
-The default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
+On Rainbow, Classic C64, Start-up and Disk directory, the default call animation is **Tape loading**: [see it here](docs/tape-loading.gif). **It flashes quickly**, about 12 times a second. If flashing lights are a problem for you or people near you, choose Rolling bars or Still.
 
 ## Read this first
 
@@ -75,7 +78,7 @@ If nothing happens when you open the file, or it won't install, try these in ord
 ## Use it
 
 1. Open **Front Screen**.
-2. Press up and down to pick a setting, and left, right or OK to change it. Only the previews change.
+2. Press up and down to pick a setting, and left or right to change it. **Collection** picks the group of styles, and **Style** the one in it. Only the previews change.
 3. Press **Save**, the right soft key.
 4. Close the phone and press the side button to look.
 
@@ -95,13 +98,13 @@ It also adds one small sandbox rule, `/etc/sailjail/permissions/harbour-frontscr
 
 The animations only run while the front screen is lit or a call is ringing, to spare the battery.
 
-Uninstalling puts that setting back. If the front screen is ever blank, install the app again, choose **Default** and save. Or, with developer mode on, log in over SSH as `defaultuser` and run:
+Uninstalling puts that setting back. If the front screen is ever blank, install the app again, set Collection to **Default** and save. Or, with developer mode on, log in over SSH as `defaultuser` and run:
 
     dconf reset /desktop/lipstick-jolla-home/aux_display_view
 
 ## Make your own style
 
-Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, `Ringer.qml` notices alarms, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`, its charging and low battery screen a third, such as `ChargeBadge.qml`, and its alarm screen a fourth, such as `AlarmBadge.qml`. Add a new style's name to `AuxDisplay.qml`, and to the list in `app/qml/pages/FrontPage.qml`.
+Each style is one small QML file in [`screen/`](screen), 128 by 160 pixels. `StyleBadge.qml` is Rainbow, and is a good one to start from. `Panel.qml` lists what a style can show, `AuxDisplay.qml` fills it in from the phone, `TextFeed.qml` reads the notifications, `Player.qml` reads what is playing, `Ringer.qml` notices alarms, and `when.js` writes the clock and date. Its playing screen is a second file, such as `PlayBadge.qml`, its charging and low battery screen a third, such as `ChargeBadge.qml`, and its alarm screen a fourth, such as `AlarmBadge.qml`. The newer styles are drawn by one JavaScript file each instead, such as `disc.js`, which `Drawn.qml` and `Sketch.qml` run for every screen. Add a new style's name to `AuxDisplay.qml`, and to the collections in `app/qml/pages/FrontPage.qml`.
 
 ## Build
 

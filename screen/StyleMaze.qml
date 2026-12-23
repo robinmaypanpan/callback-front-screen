@@ -5,6 +5,7 @@ import "dots.js" as Dots
 Panel {
     id: p
     alarmScreen: Component { AlarmMaze { panel: p } }
+    callScreen: Component { CallMaze { panel: p } }
     chargeScreen: Component { ChargeMaze { panel: p } }
     playScreen: Component { PlayMaze { panel: p } }
     color: screenBlue

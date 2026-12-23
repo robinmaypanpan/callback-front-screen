@@ -14,6 +14,8 @@ Rectangle {
     property string ampm         // "AM", "PM", or empty on 24-hour time
     property string date: "TUE 22 DEC"
     property int hour: 9
+    property real clock: hour     // the hour with its minutes, 0 to 24
+    property int year: 2026
     property int battery: 85
     property int bars: 4
     property int texts            // notifications waiting
@@ -26,6 +28,7 @@ Rectangle {
     property string song
     property string artist
     property string cover
+    property bool going: true     // not paused
     property int elapsed          // seconds
     property int length           // seconds, 0 if not known
     property bool onPanel         // on the front screen itself, not a preview
@@ -49,12 +52,20 @@ Rectangle {
     readonly property bool alarming: alarm && alarmScreen !== null
     readonly property string alarmWord: alarmKind === "timer" ? "Timer" : alarmKind === "event" ? "Event" : "Alarm"
     readonly property bool beat: pulse % 4 < 2 // once a second, never faster
+    // An incoming call, for a style that shows it its own way.
+    property Component callScreen
+    property string callerName
+    property string callerNumber
+    readonly property string caller: callerName !== "" ? callerName : callerNumber !== "" ? "Unknown" : "Withheld"
+    property string callMode: "loading" // see CallBars
+    property bool callMoves: true // lit is off during a call, so its screens keep their own time
     property int pulse            // moves the charging screens
     // How many of n cells to light: the real level, then one more each beat, and round again.
     function sweep(n) { var on = level(n); return low ? on : on >= n ? n : Math.min(n, on + pulse % (n - on + 4)) }
     // When low, what is left blinks slowly.
     function level(n) { return !low ? Math.round(n * battery / 100) : pulse % 8 < 5 ? Math.max(1, Math.round(n * battery / 100)) : 0 }
     property string tint: "c64"   // Classic C64's colors
+    property int edge             // moves Side stripes up or down, to meet the printed ones
     // Dark on purpose: the panel shows dark blue far brighter than a PC does.
     property color screenBlue: "#100e30"
     property color lightBlue: "#7c78f0"

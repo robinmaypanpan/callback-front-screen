@@ -118,11 +118,13 @@ Item {
         styles.start() } }
     // Each style's own stripes and cursor.
     property int turn
-    readonly property var turns: [["raster", [true, false]], ["blue", [false, true]], ["badge", [true, true]]]
+    readonly property var turns: [["raster", [true, false]], ["blue", [false, true]], ["badge", [true, true]],
+                                 ["hills"], ["board"], ["disc"], ["edges"], ["camcorder"], ["air"], ["sunrise"], ["train"], ["rings"]]
     Timer { id: styles; interval: 200; repeat: true; onTriggered: {
         if (turn > 0) { panel = has(root, function(o) { return o.item && o.item.hasText !== undefined }).item
-            check(turns[turn - 1][0] + ": stripes move, cursor blinks", [panel.flow, panel.blink], turns[turn - 1][1]) }
+            if (!turns[turn - 1][1]) check(turns[turn - 1][0] + ": drawn, with a call screen", [!!panel.art && !!panel.art.front, panel.callScreen !== null, panel.year > 2000], [true, true, true])
+            else check(turns[turn - 1][0] + ": stripes move, cursor blinks", [panel.flow, panel.blink], turns[turn - 1][1]) }
         if (turn === turns.length) { Qt.quit(); return }
         conf("style", turns[turn][0]); ++turn } }
-    Timer { interval: 6000; running: true; onTriggered: Qt.quit() }
+    Timer { interval: 9000; running: true; onTriggered: Qt.quit() }
 }

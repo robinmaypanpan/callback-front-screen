@@ -6,6 +6,7 @@ import "rooms.js" as Rooms
 Panel {
     id: p
     alarmScreen: Component { AlarmAdventure { panel: p } }
+    callScreen: Component { CallAdventure { panel: p } }
     chargeScreen: Component { ChargeAdventure { panel: p } }
     playScreen: Component { PlayAdventure { panel: p } }
     color: "black"

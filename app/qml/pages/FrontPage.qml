@@ -1,5 +1,5 @@
 // Front Screen: the outer display's style and animations. Up and down pick a
-// row; left, right and OK change it in the previews only. Save (right soft
+// row; left and right change it in the previews only, and OK does nothing. Save (right soft
 // key) puts it on the real front screen; leaving without it changes nothing.
 // The previews are the front screen's own designs (copied in by build.sh),
 // and saving points the phone at this app's copy of them, in a folder named
@@ -8,7 +8,6 @@
 // phone (harbour-frontscreen.profile lets the app read it) and show it as it is now.
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import "../lib/keys.js" as KeyMap
 import "../lib/version.js" as Version
 import "../screens/when.js" as When
 import "../Strings.js" as Str
@@ -18,31 +17,53 @@ Page {
     property int row: 0
     readonly property var conf: settings.item
     // What the previews show, and what the front screen has now.
-    property var draft: ({ style: "blue", calls: "loading", maze: "moving", tint: "c64", music: "on", messages: "full", charging: "on", alarms: "on", zero: "hide", date: "day",
+    property var draft: ({ style: "blue", calls: "loading", maze: "moving", tint: "c64", edge: 0, music: "on", messages: "full", charging: "on", alarms: "on", zero: "hide", date: "day",
                            stripes_badge: "still", stripes_blue: "still", stripes_raster: "still", cursor_blue: "on", cursor_ready: "on", cursor_directory: "on", cursor_adventure: "on", cursor_scores: "on" })
     property var saved: draft
     readonly property string ours: String(Qt.resolvedUrl("../v" + Version.V + "/AuxDisplay.qml")).replace(/^file:\/\//, "")
     readonly property string original: "/usr/share/feature-commodore/auxdisplay/AuxDisplay.qml"
     readonly property bool isOurs: draft.style !== "commodore"
-    // Also when the designs are showing from somewhere else, such as a copy in the home folder.
-    readonly property bool dirty: !!conf && (JSON.stringify(draft) !== JSON.stringify(saved) || (isOurs && conf.view !== ours))
+    // Also when the phone shows another file than the one chosen: a copy of the designs in the
+    // home folder, or another app's front screen, which Default then replaces with the original.
+    readonly property bool dirty: !!conf && (JSON.stringify(draft) !== JSON.stringify(saved) || conf.view !== (isOurs ? ours : original))
     readonly property string look: draft.style
     readonly property bool hasCursor: ["blue", "ready", "directory", "adventure", "scores"].indexOf(look) >= 0
     readonly property bool hasStripes: ["badge", "blue", "raster"].indexOf(look) >= 0
+    readonly property var drawn: ["hills", "board", "disc", "edges", "camcorder", "air", "sunrise", "train", "rings"]
+    // Styles with a call screen of their own; the others share the tape's bars.
+    readonly property bool ownCalls: ["raster", "maze", "adventure", "scores", "desktop"].concat(drawn).indexOf(look) >= 0
+    // The styles come in collections, the phone's own screen in one by itself; the one shown is the current style's.
+    readonly property var collections: ({
+        c8020: ["badge", "edges", "board"],
+        c64: ["blue", "raster", "maze", "ready", "directory", "adventure", "scores", "desktop"],
+        y2k: ["hills", "disc", "camcorder", "air", "sunrise", "train", "rings"],
+        original: ["commodore"]
+    })
+    readonly property var styleNames: ({
+        badge: Str.S.frontStyleBadge, edges: Str.S.frontStyleEdges, board: Str.S.frontStyleBoard, commodore: Str.S.frontStyleOriginal,
+        blue: Str.S.frontStyleBlue, raster: Str.S.frontStyleRaster, maze: Str.S.frontStyleMaze, ready: Str.S.frontStyleReady, directory: Str.S.frontStyleDirectory,
+        adventure: Str.S.frontStyleAdventure, scores: Str.S.frontStyleScores, desktop: Str.S.frontStyleDesktop,
+        hills: Str.S.frontStyleHills, disc: Str.S.frontStyleDisc, camcorder: Str.S.frontStyleCamcorder, air: Str.S.frontStyleAir, sunrise: Str.S.frontStyleSunrise, train: Str.S.frontStyleTrain, rings: Str.S.frontStyleRings
+    })
+    readonly property string collection: { for (var c in collections) if (collections[c].indexOf(look) >= 0) return c; return "c64" }
+    // The style last looked at in each collection, to come back to.
+    property var visited: ({})
     // sub: indented under the row or heading above it. heading: a title over the row.
     readonly property var rows: {
         var out = [
-            { key: "style", name: Str.S.frontStyle, values: ["badge", "blue", "raster", "maze", "ready", "directory", "adventure", "scores", "desktop", "commodore"],
-              labels: [Str.S.frontStyleBadge, Str.S.frontStyleBlue, Str.S.frontStyleRaster, Str.S.frontStyleMaze, Str.S.frontStyleReady, Str.S.frontStyleDirectory,
-                       Str.S.frontStyleAdventure, Str.S.frontStyleScores, Str.S.frontStyleDesktop, Str.S.frontStyleOriginal] }
+            { key: "collection", name: Str.S.frontCollection, values: ["c8020", "c64", "y2k", "original"], labels: [Str.S.frontCollection8020, Str.S.frontCollectionC64, Str.S.frontCollectionY2k, Str.S.frontStyleOriginal] }
         ]
+        if (isOurs) out.push({ key: "style", name: Str.S.frontStyle, values: collections[collection], labels: collections[collection].map(function (v) { return styleNames[v] }) })
         if (look === "blue") out.push({ sub: true, key: "tint", name: Str.S.frontTint, values: ["c64", "c128", "amber", "ruby", "plum", "vic"],
               labels: [Str.S.frontTintC64, Str.S.frontTintC128, Str.S.frontTintAmber, Str.S.frontTintRuby, Str.S.frontTintPlum, Str.S.frontTintVic] })
+        // For lining the stripes up with the printed ones: how many dots down.
+        if (look === "edges") out.push({ sub: true, key: "edge", name: Str.S.frontEdge, values: [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8], labels: ["-8", "-7", "-6", "-5", "-4", "-3", "-2", "-1", "0", "+1", "+2", "+3", "+4", "+5", "+6", "+7", "+8"] })
         if (hasStripes) out.push({ sub: true, key: "stripes_" + look, name: Str.S.frontStripes, values: ["still", "moving"], labels: [Str.S.frontStripesStill, Str.S.frontStripesMoving] })
         if (hasCursor) out.push({ sub: true, key: "cursor_" + look, name: look === "scores" ? Str.S.frontCoin : Str.S.frontCursor, values: ["on", "off"], labels: [Str.S.frontCursorOn, Str.S.frontCursorOff] })
         if (isOurs && look === "maze") out.push({ sub: true, key: "maze", name: Str.S.frontMaze, values: ["moving", "still"], labels: [Str.S.frontMazeMoving, Str.S.frontMazeStill] })
         if (isOurs) {
-            out.push({ heading: Str.S.frontEvents, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
+            if (ownCalls) out.push({ heading: Str.S.frontEvents, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "still"], labels: [Str.S.frontStripesMoving, Str.S.frontStripesStill] })
+            else out.push({ heading: Str.S.frontEvents, sub: true, key: "calls", name: Str.S.frontCalls, values: ["loading", "rolling", "still"],
                        labels: [Str.S.frontCallsLoading, Str.S.frontCallsRolling, Str.S.frontCallsStill] })
             out.push({ sub: true, key: "alarms", name: Str.S.frontAlarms, values: ["on", "off"], labels: [Str.S.frontAlarmsOn, Str.S.frontAlarmsOff] })
             out.push({ sub: true, key: "music", name: Str.S.frontMusic, values: ["on", "off"], labels: [Str.S.frontMusicOn, Str.S.frontMusicOff] })
@@ -65,8 +86,8 @@ Page {
     function read() {
         var installed = /\/(harbour-frontscreen|callbackapps-front)\//.test(conf.view)
         // A style that has since been dropped shows as blue on the front screen.
-        var style = rows[0].values.indexOf(conf.style) >= 0 ? conf.style : "blue"
-        saved = { style: installed ? style : "commodore", calls: conf.calls, maze: conf.maze, tint: conf.tint, music: conf.music, messages: conf.messages, charging: conf.charging, alarms: conf.alarms,
+        var style = styleNames[conf.style] ? conf.style : "blue"
+        saved = { style: installed ? style : "commodore", calls: conf.calls, maze: conf.maze, tint: conf.tint, edge: Number(conf.edge) || 0, music: conf.music, messages: conf.messages, charging: conf.charging, alarms: conf.alarms,
                   stripes_badge: conf.stripes_badge, stripes_blue: conf.stripes_blue, stripes_raster: conf.stripes_raster, cursor_blue: conf.cursor_blue, cursor_ready: conf.cursor_ready, cursor_directory: conf.cursor_directory, cursor_adventure: conf.cursor_adventure, cursor_scores: conf.cursor_scores,
                   date: conf.date,
                   zero: conf.zero || (conf.phoneHours === "12" ? "hide" : "show") }
@@ -79,7 +100,7 @@ Page {
         conf.view = isOurs ? ours : original
         saved = draft
     }
-    function current(r) { return draft[r.key] }
+    function current(r) { return r.key === "collection" ? collection : draft[r.key] }
     function change(i, by) {
         var r = rows[i]
         if (!conf || !r) return
@@ -87,11 +108,13 @@ Page {
         var n = r.values.length
         var next = {}
         for (var k in draft) next[k] = draft[k]
-        next[r.key] = r.values[(Math.max(0, r.values.indexOf(current(r))) + by + n) % n]
+        var value = r.values[(Math.max(0, r.values.indexOf(current(r))) + by + n) % n]
+        visited[collection] = look
+        if (r.key === "collection") next.style = visited[value] || collections[value][0]
+        else next[r.key] = value
         draft = next
     }
 
-    SoftKeys.center: SoftKeyAction { text: Str.S.softChange; onTriggered: page.change(page.row, 1) }
     SoftKeys.right: SoftKeyAction { text: Str.S.softSave; enabled: page.dirty; onTriggered: page.save() }
     onStatusChanged: if (status === PageStatus.Active) keys.forceActiveFocus()
 
@@ -105,7 +128,7 @@ Page {
             else if (event.key === Qt.Key_Up) page.row = Math.max(0, page.row - 1)
             else if (event.key === Qt.Key_Down) page.row = Math.min(page.rows.length - 1, page.row + 1)
             else if (event.key === Qt.Key_Left) page.change(page.row, -1)
-            else if (event.key === Qt.Key_Right || KeyMap.actionFor(event.key) === "activate") page.change(page.row, 1)
+            else if (event.key === Qt.Key_Right) page.change(page.row, 1)
             else return
             event.accepted = true
         }
@@ -146,6 +169,11 @@ Page {
                                 item.ampm = Qt.binding(function () { return When.ampm(page.sample, page.twelve) })
                                 item.date = Qt.binding(function () { return When.day(page.sample, page.draft.date) })
                                 item.tint = Qt.binding(function () { return page.draft.tint })
+                                item.edge = Qt.binding(function () { return page.draft.edge })
+                                item.clock = 9.2
+                                item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
+                                item.callMode = Qt.binding(function () { return page.draft.calls })
+                                item.callMoves = Qt.binding(function () { return page.draft.calls !== "still" && page.status === PageStatus.Active && Qt.application.active })
                                 if (index === 1) {
                                     // The second box shows a message, or audio while that setting is picked.
                                     item.music = Qt.binding(function () { return page.onMusic && page.draft.music === "on" })
@@ -185,7 +213,11 @@ Page {
                             }
                         }
                         Loader {
-                            active: index === 1 && page.onCalls && !!design.item
+                            anchors.fill: parent
+                            sourceComponent: index === 1 && page.onCalls && page.isOurs && design.item && design.item.callScreen ? design.item.callScreen : null
+                        }
+                        Loader {
+                            active: index === 1 && page.onCalls && !!design.item && !design.item.callScreen
                             source: "../screens/Call.qml"
                             onLoaded: {
                                 item.callerName = Str.S.frontSampleName; item.callerNumber = Str.S.frontSampleNumber
@@ -270,6 +302,13 @@ Page {
                         }
                     }
                 }
+            }
+            Label {
+                visible: !page.isOurs
+                x: Theme.horizontalPageMargin; width: parent.width - 2 * x
+                height: implicitHeight + Theme.paddingMedium; verticalAlignment: Text.AlignBottom; wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall; color: Theme.secondaryColor
+                text: Str.S.frontOriginalAbout
             }
         }
     }

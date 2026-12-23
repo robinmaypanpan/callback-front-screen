@@ -20,7 +20,9 @@ Rectangle {
     readonly property string keys: "/apps/callbackapps/frontscreen/"
     readonly property var styles: ({ blue: "StyleBlue.qml", badge: "StyleBadge.qml", ready: "StyleReady.qml", directory: "StyleDirectory.qml",
                                    raster: "StyleRaster.qml", maze: "StyleMaze.qml", adventure: "StyleAdventure.qml",
-                                   scores: "StyleScores.qml", desktop: "StyleDesktop.qml" })
+                                   scores: "StyleScores.qml", desktop: "StyleDesktop.qml", sunrise: "StyleSunrise.qml", air: "StyleAir.qml",
+                                   disc: "StyleDisc.qml", edges: "StyleEdges.qml", camcorder: "StyleCamcorder.qml",
+                                   hills: "StyleHills.qml", board: "StyleBoard.qml", train: "StyleTrain.qml", rings: "StyleRings.qml" })
     readonly property string look: styles[style.value] ? style.value : "blue"
     readonly property var feed: feedLoader.status === Loader.Ready ? feedLoader.item : null
     readonly property var player: playerLoader.status === Loader.Ready ? playerLoader.item : null
@@ -44,6 +46,7 @@ Rectangle {
     ConfigurationValue { id: cursor; key: root.keys + "cursor_" + root.look; defaultValue: cursorAll.value }
     ConfigurationValue { id: stripes; key: root.keys + "stripes_" + root.look; defaultValue: stripesAll.value }
     ConfigurationValue { id: tint; key: root.keys + "tint"; defaultValue: "c64" }
+    ConfigurationValue { id: edge; key: root.keys + "edges_shift"; defaultValue: 0 }
     ConfigurationValue { id: music; key: root.keys + "music"; defaultValue: "on" }
     ConfigurationValue { id: power; key: root.keys + "charging"; defaultValue: "on" }
     ConfigurationValue { id: alarms; key: root.keys + "alarms"; defaultValue: "on" }
@@ -101,6 +104,14 @@ Rectangle {
             p.flow = Qt.binding(function() { return stripes.value === "moving" })
             p.onPanel = true
             p.tint = Qt.binding(function() { return String(tint.value) })
+            p.edge = Qt.binding(function() { return Number(edge.value) || 0 })
+            p.clock = Qt.binding(function() { return root.now.getHours() + root.now.getMinutes() / 60 })
+            p.year = Qt.binding(function() { return root.now.getFullYear() })
+            p.going = Qt.binding(function() { return !!root.player && root.player.going })
+            p.callerName = Qt.binding(function() { return root.callerName })
+            p.callerNumber = Qt.binding(function() { return root.callerNumber })
+            p.callMode = Qt.binding(function() { return String(calls.value) })
+            p.callMoves = Qt.binding(function() { return calls.value !== "still" })
             p.music = Qt.binding(function() { return !!root.player && root.player.active })
             p.song = Qt.binding(function() { return root.player ? root.player.title : "" })
             p.artist = Qt.binding(function() { return root.player ? root.player.artist : "" })
@@ -136,7 +147,11 @@ Rectangle {
     Loader {
         anchors.fill: parent
         active: root.ringing && panel.status === Loader.Ready
-        sourceComponent: Call {
+        sourceComponent: panel.item && panel.item.callScreen ? panel.item.callScreen : bars
+    }
+    Component {
+        id: bars
+        Call {
             callerNumber: root.callerNumber
             callerName: root.callerName
             back: panel.item.color === Qt.rgba(0, 0, 0, 1) ? "black" : panel.item.screenBlue

@@ -22,6 +22,7 @@ Item {
     property alias cursor_scores: cursor_scoresKey.value
     property alias maze: mazeKey.value
     property alias tint: tintKey.value
+    property alias edge: edgeKey.value
     property alias music: musicKey.value
     property alias messages: messagesKey.value
     property alias charging: chargingKey.value
@@ -36,6 +37,7 @@ Item {
     ConfigurationValue { id: callsKey; key: base + "calls"; defaultValue: "loading" }
     ConfigurationValue { id: cursorKey; key: base + "cursor"; defaultValue: "on" }
     ConfigurationValue { id: tintKey; key: base + "tint"; defaultValue: "c64" }
+    ConfigurationValue { id: edgeKey; key: base + "edges_shift"; defaultValue: 0 }
     ConfigurationValue { id: chargingKey; key: base + "charging"; defaultValue: "on" }
     ConfigurationValue { id: alarmsKey; key: base + "alarms"; defaultValue: "on" }
     ConfigurationValue { id: messagesKey; key: base + "messages"; defaultValue: "full" }

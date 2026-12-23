@@ -1,7 +1,7 @@
 import QtQuick 2.6
 import "dots.js" as Dots
 
-// An incoming call, over any style: the colored bars of a tape loading.
+// An incoming call, for the styles without a screen of their own: the colored bars of a tape loading.
 Item {
     id: call
     property string callerNumber

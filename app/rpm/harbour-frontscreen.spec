@@ -1,6 +1,6 @@
 Name:       harbour-frontscreen
-Version:    0.11
-Release:    3
+Version:    0.12
+Release:    15
 Summary:    Style and animations for the front screen
 License:    MIT
 BuildArch:  noarch
@@ -8,7 +8,7 @@ Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libsailfishapp-launcher
 
 %description
-QML-only Sailfish OS app, launched by sailfish-qml: C64-style front
+QML-only Sailfish OS app, launched by sailfish-qml: C64 and Y2K front
 screens for the Commodore Callback 8020, and the page that picks one.
 
 %install
