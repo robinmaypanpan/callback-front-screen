@@ -8,9 +8,9 @@ Front screens for the Commodore Callback 8020, in three collections, and an app 
 | <img src="docs/gallery/side-stripes/message.png" width="200" alt="Side stripes: a message"> | <img src="docs/gallery/classic-c64/message.gif" width="200" alt="Classic C64: a message"> | <img src="docs/gallery/fresh-air/message.png" width="200" alt="Fresh air: a message"> |
 
 - Eighteen styles in three collections. **[See them all](docs/gallery.md)**
-  - **8020:** Rainbow, Side stripes and See-through, made to match the phone
-  - **C64:** Classic C64, Raster bars, Maze, Start-up, Disk directory, Text adventure, High scores and Desktop
-  - **Y2K:** Family PC, Disc player, Camcorder, Fresh air, Sunrise, Night train and Radar rings
+  - **8020:** designs that match the phone itself
+  - **C64:** designs inspired by the Commodore 64
+  - **Y2K:** the look of flip phones and the early 2000s
 - Your newest notifications show up on the front screen.
 - Music, podcasts and other audio: the cover, title and artist, drawn to suit each style.
 - Alarms and timers light up the front screen until you stop them
