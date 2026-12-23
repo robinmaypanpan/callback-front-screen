@@ -2,10 +2,10 @@
 
 Front screens for the Commodore Callback 8020, in three collections, and an app on the phone to choose between them. The clock, your newest notification, what is playing and incoming calls.
 
-| 8020: Side stripes | C64: Classic C64 | Y2K: Fresh air |
+| 8020: Rainbow | C64: Classic C64 | Y2K: Fresh air |
 |---|---|---|
-| <img src="docs/gallery/side-stripes/clock.png" width="200" alt="Side stripes: clock"> | <img src="docs/gallery/classic-c64/clock.gif" width="200" alt="Classic C64: clock"> | <img src="docs/gallery/fresh-air/clock.gif" width="200" alt="Fresh air: clock"> |
-| <img src="docs/gallery/side-stripes/message.png" width="200" alt="Side stripes: a message"> | <img src="docs/gallery/classic-c64/message.gif" width="200" alt="Classic C64: a message"> | <img src="docs/gallery/fresh-air/message.png" width="200" alt="Fresh air: a message"> |
+| <img src="docs/gallery/rainbow/clock.gif" width="200" alt="Rainbow: clock"> | <img src="docs/gallery/classic-c64/clock.gif" width="200" alt="Classic C64: clock"> | <img src="docs/gallery/fresh-air/clock.gif" width="200" alt="Fresh air: clock"> |
+| <img src="docs/gallery/rainbow/message.gif" width="200" alt="Rainbow: a message"> | <img src="docs/gallery/classic-c64/message.gif" width="200" alt="Classic C64: a message"> | <img src="docs/gallery/fresh-air/message.png" width="200" alt="Fresh air: a message"> |
 
 - Eighteen styles in three collections. **[See them all](docs/gallery.md)**
   - **8020:** designs that match the phone itself
@@ -30,15 +30,15 @@ I made this to be very simple: A single native Sailfish app with no extra helper
 
 While audio is playing:
 
-![Rainbow, Classic C64, Text adventure and Desktop, each with a cover, a title and an artist](docs/playing.png)
+![Rainbow, Disc player, Family PC and Desktop, each with a title and an artist](docs/playing.gif)
 
 When an alarm goes off:
 
-![Raster bars, Classic C64, Rainbow and High scores with an alarm going off](docs/alarms.gif)
+![Classic C64, Sunrise, High scores and Side stripes with an alarm going off](docs/alarms.gif)
 
 While charging:
 
-![Maze, Raster bars, Rainbow and Text adventure while charging, each with its own moving battery level](docs/charging.gif)
+![Text adventure, See-through, Raster bars and Camcorder while charging, each showing the battery level its own way](docs/charging.gif)
 
 **[See all eighteen styles in the gallery](docs/gallery.md)**
 
