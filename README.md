@@ -1,12 +1,13 @@
 # Callback Front Screen
 
-Front screens for the Commodore Callback 8020, in three collections, and an app on the phone to choose between them. The clock, your newest notification, what is playing and incoming calls.
+This app lets you change the front screen on your Commodore Callback 8020 to something that better matches its style and lineage.  Here are a few examples:
 
 | 8020: Rainbow | C64: Classic C64 | Y2K: Fresh air |
 |---|---|---|
 | <img src="docs/gallery/rainbow/clock.gif" width="200" alt="Rainbow: clock"> | <img src="docs/gallery/classic-c64/clock.gif" width="200" alt="Classic C64: clock"> | <img src="docs/gallery/fresh-air/clock.gif" width="200" alt="Fresh air: clock"> |
 | <img src="docs/gallery/rainbow/message.gif" width="200" alt="Rainbow: a message"> | <img src="docs/gallery/classic-c64/message.gif" width="200" alt="Classic C64: a message"> | <img src="docs/gallery/fresh-air/message.png" width="200" alt="Fresh air: a message"> |
 
+**Features**
 - Eighteen styles in three collections. **[See them all](docs/gallery.md)**
   - **8020:** designs that match the phone itself
   - **C64:** designs inspired by the Commodore 64
@@ -22,7 +23,8 @@ I made this to be very simple: A single native Sailfish app with no extra helper
 
 **[Download the latest version](https://github.com/robinmaypanpan/callback-front-screen/releases/latest)** of the Front Screen app for the phone
 
-## See it in action
+## Examples
+Here's a few examples of what it looks like
 
 | Rainbow | Classic C64 | Maze |
 |---|---|---|
