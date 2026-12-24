@@ -22,3 +22,9 @@ test('shrinking keeps the middle square', () => {
     c.shrink(from, w, h, to, 10);
     for (let i = 0; i < 400; i += 4) assert.equal(to[i], 100);
 });
+test('covers keep aqua and gray from turning green or yellow on the panel', () => {
+    const sent = (...rgb) => { const a = [...rgb, 255]; c.recolor(a, 1, 'full', true, []); return a; };
+    const aqua = sent(60, 190, 190), gray = sent(174, 174, 174);
+    assert.ok(aqua[2] > aqua[1] * 0.8);
+    assert.ok(Math.abs(gray[2] - gray[1]) < 12);
+});

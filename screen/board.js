@@ -16,13 +16,23 @@ function traces(c, color, pads, which) {
         K.rect(c, x - 1, y - 1, 3, 3, pads); K.rect(c, x + a + b + 11, y + d - 1, 3, 3, pads);
     }
 }
+// Black outside the frame's round corners.
+function corners(c) {
+    var r = 10.5, k = r * 0.4477, at = [[0, 0, 1, 1], [128, 0, -1, 1], [0, 160, 1, -1], [128, 160, -1, -1]];
+    c.fillStyle = "#000000";
+    for (var i = 0; i < 4; ++i) {
+        var x = at[i][0], y = at[i][1], h = at[i][2], v = at[i][3];
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + h * r, y); c.bezierCurveTo(x + h * k, y, x, y + v * k, x, y + v * r); c.closePath(); c.fill();
+    }
+}
 function back(c, s) {
-    K.rect(c, 0, 0, 128, 160, "#0b4f9c"); traces(c, "#3fb0f0", "#ffd860");
-    K.rect(c, 0, 0, 128, 160, K.lin(c, 0, 160, ["rgba(120,215,255,.34)", "rgba(0,120,240,.36)"]));
-    K.box(c, 1.5, 1.5, 125, 157, 9); c.lineWidth = 3; c.strokeStyle = "#a4e6ff"; c.stroke(); K.box(c, 4.5, 4.5, 119, 151, 7); c.lineWidth = 1; c.strokeStyle = "rgba(255,255,255,.55)"; c.stroke();
+    K.rect(c, 0, 0, 128, 160, "#0b758a"); traces(c, "#3fd1c0", "#ffd860");
+    K.rect(c, 0, 0, 128, 160, K.lin(c, 0, 160, ["rgba(120,238,206,.34)", "rgba(0,165,171,.36)"]));
+    K.box(c, 1.5, 1.5, 125, 157, 9); c.lineWidth = 3; c.strokeStyle = "#a4f5e4"; c.stroke(); K.box(c, 4.5, 4.5, 119, 151, 7); c.lineWidth = 1; c.strokeStyle = "rgba(255,255,255,.55)"; c.stroke();
     K.poly(c, [[5, 5], [50, 5], [5, 74]], "rgba(255,255,255,.13)"); K.poly(c, [[60, 5], [72, 5], [5, 108], [5, 90]], "rgba(255,255,255,.13)");
     var at = [[10, 10], [118, 10], [10, 150], [118, 150]];
     for (var i = 0; i < 4; ++i) { K.disc(c, at[i][0], at[i][1], 3.4, "#e4e0f0"); K.rect(c, at[i][0] - 2, at[i][1], 5, 1, "#50486c"); K.rect(c, at[i][0], at[i][1] - 2, 1, 5, "#50486c"); }
+    corners(c);
 }
 function chip(c, x, y, w, h, text, on) {
     for (var i = 3; i < w - 2; i += 5) K.rect(c, x + i, y - 3, 2, h + 6, "#d4dce4");
@@ -31,9 +41,10 @@ function chip(c, x, y, w, h, text, on) {
 
 function front(c, s) {
     var call = s.view === "call", music = s.view === "music", power = s.view === "power", alarm = s.view === "alarm", message = s.view === "message", i, k;
-    if (call) traces(c, "#d8f4ff", W, function(n) { return (n + (s.tick >> 1)) % 5 === 0; });
-    if (music) traces(c, "#d8f4ff", W, function(n) { return n % 5 === (s.tick >> 2) % 5; });
-    K.box(c, 10, 18, 108, message ? 112 : 60, 6); c.fillStyle = "#050508"; c.fill(); c.lineWidth = 1; c.strokeStyle = "rgba(200,240,255,.8)"; c.stroke();
+    if (call) traces(c, "#d8fef3", W, function(n) { return (n + (s.tick >> 1)) % 5 === 0; });
+    if (music) traces(c, "#d8fef3", W, function(n) { return n % 5 === (s.tick >> 2) % 5; });
+    if (call || music) corners(c);
+    K.box(c, 10, 18, 108, message ? 112 : 60, 6); c.fillStyle = "#050508"; c.fill(); c.lineWidth = 1; c.strokeStyle = "rgba(200,254,241,.8)"; c.stroke();
     if (message) {
         K.seg(c, s.time, 15 + K.segWidth(s.time, 12, 3) / 2, 23, 12, 20, 3, RED, GHOST); K.right(c, s.ampm, 112, 35, RED);
         K.sender(c, s, 16, 49, 96, W, RED); K.lines(c, s.message, 16, 69, SOFT, 98, 5); chip(c, 24, 138, 80, 12, s.battery + "%  " + s.bars + "/5");
@@ -49,7 +60,7 @@ function front(c, s) {
     K.rect(c, 36, 82, 56, 6, "#e4eaf2");
     for (i = 0; i < 5; ++i) {
         var x0 = 42 + i * 11, x1 = 22 + i * 21;
-        for (k = 0; k < 2; ++k) { c.lineWidth = k ? 4 : 6; c.strokeStyle = k ? K.stripe(s, i) : "rgba(0,20,70,.5)"; c.beginPath(); c.moveTo(x0, 88); c.bezierCurveTo(x0, 106, x1, 100, x1, 118); c.stroke(); }
+        for (k = 0; k < 2; ++k) { c.lineWidth = k ? 4 : 6; c.strokeStyle = k ? K.stripe(s, i) : "rgba(0,39,52,.5)"; c.beginPath(); c.moveTo(x0, 88); c.bezierCurveTo(x0, 106, x1, 100, x1, 118); c.stroke(); }
         if (call || music && s.moves || alarm) { var q = (s.tick / 10 + i * 0.2) % 1; K.blob(c, x0 + (x1 - x0) * q, 88 + 30 * q, 7, "255,255,255", 0.95); }
     }
     var names = ["CPU", "SID", s.battery + "%"], at = [[8, 34], [46, 34], [84, 36]];

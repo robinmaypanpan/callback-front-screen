@@ -10,8 +10,8 @@ var C64 = [[0, 0, 0], [255, 255, 255], [159, 78, 68], [106, 191, 198], [160, 87,
 function toPanel(v) { return Math.round(255 * Math.pow(v / 255, 1 / 0.48)); }
 function toPanelBlue(v, t) {
     if (v <= 14) return Math.round(v);
-    if (v < 206) return Math.floor(14 + (v - 14) / 32 + t);
-    return Math.round(20 + (v - 206) * 235 / 49);
+    if (v < 140) return Math.floor(14 + (v - 14) / 21 + t);
+    return Math.round(20 + (v - 140) * 235 / 115);
 }
 
 function nearest(r, g, b) {
@@ -21,6 +21,14 @@ function nearest(r, g, b) {
         if (d < far) { far = d; best = i; }
     }
     return C64[best];
+}
+
+// Grays are sent as near-even red, green and blue, as in SEEN (sketch.js).
+function blueFor(r, g, b, t) {
+    function ease(from, to, v) { v = Math.max(0, Math.min(1, (v - from) / (to - from))); return v * v * (3 - 2 * v); }
+    var top = Math.max(r, g), hi = Math.max(top, b), lo = Math.min(r, g, b), blue = toPanelBlue(b, t);
+    var gray = 0.8 * ease(-31, 0, b - top) * (1 - ease(0.18, 0.4, (hi - lo) / Math.max(hi, 1))) * ease(51, 128, hi);
+    return Math.round(blue + (toPanel(top) - blue) * gray);
 }
 
 // data: RGBA, n by n. two: the dark and light colors for "two", already as sent.
@@ -39,7 +47,7 @@ function recolor(data, n, look, onPanel, two) {
                     c = nearest(r + k, g + k, b + k);
                     r = c[0]; g = c[1]; b = c[2];
                 }
-                data[i] = tone[r]; data[i + 1] = tone[g]; data[i + 2] = onPanel ? toPanelBlue(b, t / 16) : b;
+                data[i] = tone[r]; data[i + 1] = tone[g]; data[i + 2] = onPanel ? blueFor(r, g, b, t / 16) : b;
             }
             data[i + 3] = 255;
         }

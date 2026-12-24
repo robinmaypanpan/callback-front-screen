@@ -54,9 +54,10 @@ function trace(ctx, line, x, y, w, h) {
 }
 function apart(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
 
-// Colors as the panel should get them: it shows dark red and green too light, and
-// has next to no blues between dark and full, so those are dithered. It also
-// turns grays yellow, so silver and chrome (k) get more blue, less red and green.
+// Colors as the panel should get them: it shows dark colors too light. Its blues jump
+// from dark to medium at 14 to 20, so those between are dithered; from there they climb
+// slowly (sending them darker turned aqua green and grays yellow on the phone). Grays
+// (k) are sent as near-even red, green and blue.
 var SEEN = "\n#ifdef GL_ES\nprecision highp float;\n#endif\n"
     + "varying vec2 qt_TexCoord0;\nuniform float qt_Opacity;\nuniform sampler2D source;\nuniform vec2 size;\n"
     + "float b2(vec2 a) { a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }\n"
@@ -64,10 +65,10 @@ var SEEN = "\n#ifdef GL_ES\nprecision highp float;\n#endif\n"
     + "void main() {\n"
     + "  vec3 c = clamp(texture2D(source, qt_TexCoord0).rgb, 0.0, 1.0);\n"
     + "  float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b));\n"
-    + "  float k = smoothstep(-0.12, 0.0, c.b - max(c.r, c.g)) * (1.0 - smoothstep(0.18, 0.4, (hi - lo) / max(hi, 0.01))) * smoothstep(0.2, 0.5, hi) * (1.0 - smoothstep(0.92, 1.0, lo));\n"
-    + "  c = vec3(c.rg * (1.0 - 0.08 * k), mix(c.b, 1.0, 0.45 * k));\n"
+    + "  float k = smoothstep(-0.12, 0.0, c.b - max(c.r, c.g)) * (1.0 - smoothstep(0.18, 0.4, (hi - lo) / max(hi, 0.01))) * smoothstep(0.2, 0.5, hi);\n"
     + "  float v = c.b * 255.0, t = bayer(qt_TexCoord0 * size);\n"
-    + "  float b = v <= 14.0 ? v : v < 206.0 ? floor(14.0 + (v - 14.0) / 32.0 + t) : 20.0 + (v - 206.0) * 235.0 / 49.0;\n"
+    + "  float b = v <= 14.0 ? v : v < 140.0 ? floor(14.0 + (v - 14.0) / 21.0 + t) : 20.0 + (v - 140.0) * 235.0 / 115.0;\n"
+    + "  b = mix(b, pow(max(c.r, c.g), 2.083) * 255.0, 0.8 * k);\n"
     + "  gl_FragColor = vec4(pow(c.r, 2.083), pow(c.g, 2.083), b / 255.0, 1.0) * qt_Opacity;\n"
     + "}\n";
 
