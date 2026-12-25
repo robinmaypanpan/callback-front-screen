@@ -29,7 +29,7 @@ function front(c, s) {
     var W = "#ffffff", i;
     if (s.view === "message") {
         stripes(c, s, function() { return 1; }, 1);
-        K.seg(c, s.time, 64, 10, 13, 26, 3, RED, GHOST); K.mid(c, s.ampm, 64, 42, PINK);
+        K.seg(c, s.time, 64, 10, 13, 26, 3, RED, GHOST); K.right(c, s.ampm, 64 + K.segWidth(s.time, 13, 3) / 2, 40, PINK);
         var n = s.more ? " +" + s.more : "", who = K.clip(s.who, 104 - K.measure(n)) + n;
         if (K.measure(who) * 2 <= 104) K.mid(c, who, 64, 60, GOLD, 2); else K.mid(c, who, 64, 64, GOLD);
         K.rect(c, 5, 91, 118, 1, GOLD); K.lines(c, s.message, 6, 96, W, 118, 6);
@@ -49,8 +49,8 @@ function front(c, s) {
         var on = s.view === "power";
         stripes(c, s, function(d, k) { return on ? 4 - k < s.fill / 20 ? 1 : 0.16 : 1; });
         K.seg(c, on ? s.battery + "%" : s.time, 64, 34, 13, 36, 3, RED, GHOST);
-        if (!on) K.mid(c, s.ampm, 64, 80, PINK);
+        if (!on) K.right(c, s.ampm, 64 + K.segWidth(s.time, 13, 3) / 2, 75, PINK);
         K.mid(c, on ? K.power(s) : s.date, 64, 104, W); cells(c, s, (on ? s.fill : s.battery) / 100);
-        if (on) { K.px(c, s.time, 5, 144, W); K.right(c, s.ampm, 123, 144, W); } else { K.bars(c, s, 5, 143, W, "#444444"); K.right(c, s.battery + "%", 123, 144, W); }
+        if (on) { K.px(c, s.time, 5, 144, W); K.right(c, s.ampm, 123, 144, W); } else { K.bars(c, s, 5, 143, W, "#444444"); K.mark(c, s, 28, 143, W); K.right(c, s.battery + "%", 123, 144, W); }
     }
 }

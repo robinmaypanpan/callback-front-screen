@@ -56,6 +56,7 @@ function front(c, s) {
     } else {
         var on = s.view === "power", big = on ? s.battery + "%" : s.time;
         K.bars(c, s, 5, 5, W, "#4a8ce8"); K.right(c, on ? K.clock(s) : s.battery + "%", 123, 5, W);
+        if (!on) K.mark(c, s, 28, 5, W);
         K.face(c, big, 64, 70, K.shrink(c, big, 90, 26), W, E);
         K.mid(c, on ? "" : s.ampm, 64, 92, W); K.mid(c, on ? K.power(s) : s.date, 64, 144, W);
     }

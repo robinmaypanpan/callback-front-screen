@@ -13,6 +13,7 @@ Item {
     property var waiting: ({})         // when each one is due, in seconds
     property var facts: ({})           // what each one is: { kind, title }
     property double wentOff: 0
+    property bool armed                // an alarm is set, not only timers or reminders
 
     readonly property var windows: Lipstick.compositor ? Lipstick.compositor.alarmLayer : null
     readonly property bool open: !!windows && !!windows.window && !windows.callWindow
@@ -20,11 +21,13 @@ Item {
     // The window and the news that one was due come in either order.
     function start() { if (open && Date.now() - wentOff < 15000) ringing = true }
 
+    function count() { for (var c in waiting) if (facts[c] && facts[c].kind === "clock") { armed = true; return } armed = false }
     function tell(c) { kind = facts[c].kind; title = facts[c].title }
     function ask(c, now) {
         clock.typedCall("get_attributes_by_cookie", [{ type: "u", value: Number(c) }], function(a) {
             facts[c] = { kind: a.type === "countdown" ? "timer" : !a.type || a.type === "clock" ? "clock" : "event", title: String(a.TITLE || a.title || "") }
             if (now) tell(c)
+            count()
         })
     }
     function take(map) {
@@ -43,6 +46,7 @@ Item {
         for (c in map) if (facts[c]) known[c] = facts[c]
         facts = known
         for (c in map) if (!facts[c]) ask(c, false)
+        count()
     }
 
     DBusInterface {

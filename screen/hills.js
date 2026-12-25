@@ -24,13 +24,14 @@ function bar(c, s) {
     flag(c, s, 3, 147);
     var o = { family: K.PLAIN, style: "italic", align: "left", drop: 0, heavy: 0.05 }, z = K.shrink(c, "start", 30, 14, o);
     K.face(c, "start", 16, 157, z, "rgba(0,50,0,.7)", o); K.face(c, "start", 15, 156, z, W, o);
-    var x = s.view === "clock" ? 56 : 125 - K.measure(K.clock(s)) - 5, i;
+    var armed = s.view === "clock" && s.armed, x = armed ? 53 : s.view === "clock" ? 56 : 125 - K.measure(K.clock(s)) - 5, i;
     K.rect(c, x, 143, 128 - x, 17, K.lin(c, 143, 160, ["#5cc8ff", "#12a0ec", "#0c80d0"])); K.rect(c, x, 143, 1, 17, "#0a58b0");
     if (s.view !== "clock") { K.right(c, K.clock(s), 125, 148, W); return; }
-    for (i = 0; i < 5; ++i) K.rect(c, 62 + i * 4, 154 - i * 2, 3, 2 + i * 2, i < s.bars ? W : "#0a64b4");
+    for (i = 0; i < 5; ++i) K.rect(c, x + (armed ? 3 : 6) + i * 4, 154 - i * 2, 3, 2 + i * 2, i < s.bars ? W : "#0a64b4");
+    if (armed) K.mark(c, s, 77, 148, W);
     var b = 112; // the battery, right of its percentage
     K.rect(c, b, 147, 12, 9, W); K.rect(c, b + 12, 149, 2, 5, W); K.rect(c, b + 1, 148, 10, 7, "#0a4c9c"); K.rect(c, b + 2, 149, Math.max(1, Math.round(s.battery * 0.08)), 5, s.battery > 15 ? "#6cff50" : "#ff5030");
-    K.right(c, s.battery + "%", b - 2, 148, W);
+    K.right(c, s.battery + (armed && s.battery > 99 ? "" : "%"), b - 2, 148, W);
 }
 function pane(c, x, y, w, h, title, body) {
     K.rect(c, x + 3, y + 4, w, h, "rgba(0,0,40,.3)");

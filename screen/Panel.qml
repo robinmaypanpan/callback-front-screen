@@ -46,6 +46,7 @@ Rectangle {
     readonly property bool covered: alarming || playing || powering
     // An alarm or a timer going off; only calls come first.
     property bool alarm
+    property bool alarmSet        // an alarm is set for later
     property string alarmKind: "clock" // clock, timer or event
     property string alarmTitle         // its name, if it has one
     property Component alarmScreen

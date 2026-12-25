@@ -15,19 +15,20 @@ Panel {
     Rectangle { y: 12; width: 128; height: 1; color: "black" }
     DotText { x: 4; y: 2; color: "black"; text: p.date.slice(4) }
     Signal { x: 74; y: 2; bars: p.bars; color: "black" }
+    AlarmMark { panel: p; visible: p.alarmSet && !p.hasText; x: 60; y: 2; color: "black" }
     DotText { x: 125 - width; y: 2; color: "black"; text: p.battery + "%" }
 
     DeskWindow {
         visible: !p.hasText
         x: 1; y: 44; width: 123; height: 74; title: "Clock"
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: p.ampm ? 9 : 14; color: p.ink; dotW: 3; dotH: 4; text: p.time }
-        DotText { x: 119 - width; y: 48; color: "black"; text: p.ampm }
+        DotText { id: now; anchors.horizontalCenter: parent.horizontalCenter; y: p.ampm ? 9 : 14; color: p.ink; dotW: 3; dotH: 4; text: p.time }
+        DotText { anchors.right: now.right; anchors.rightMargin: 3; y: 42; color: "black"; text: p.ampm }
     }
     DeskWindow {
         visible: p.hasText
         x: 2; y: 17; width: 121; height: 35; title: "Clock"
-        DotText { x: 5; y: 3; color: p.ink; dotW: 2; text: p.time }
-        DotText { x: 116 - width; y: 11; color: "black"; text: p.ampm }
+        DotText { id: small; x: 5; y: 3; color: p.ink; dotW: 2; text: p.time }
+        DotText { anchors.left: small.right; anchors.leftMargin: 4; y: 10; color: "black"; text: p.ampm }
     }
     DeskWindow {
         visible: p.hasText

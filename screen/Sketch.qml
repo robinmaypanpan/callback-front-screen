@@ -17,7 +17,7 @@ Rectangle {
     readonly property var pace: art.pace(view, look) || [0, 0]
     // Everything but the tick, as one string: when it changes, all is painted.
     readonly property string still: [view, look, panel.time, panel.ampm, panel.date, panel.battery, panel.bars, panel.texts, panel.sender, panel.message, panel.callerName, panel.callerNumber,
-                                     panel.song, panel.artist, panel.length, panel.low, panel.alarmTitle, panel.alarmKind, panel.edge, moves,
+                                     panel.song, panel.artist, panel.length, panel.low, panel.alarmTitle, panel.alarmKind, panel.alarmSet, panel.edge, moves,
                                      Math.floor(view === "clock" || view === "message" ? panel.clock * 60 : view === "music" ? panel.progress * 50 : 0)].join("\n")
     readonly property int second: view === "music" ? panel.elapsed : 0
     color: "black"
@@ -26,7 +26,7 @@ Rectangle {
     function state() {
         var p = panel, pc = p.battery
         return {
-            view: view, look: look, tick: view === "call" && !panel.callMoves ? 13 : tick, moves: moves,
+            view: view, look: look, armed: p.alarmSet, tick: view === "call" && !panel.callMoves ? 13 : tick, moves: moves,
             time: p.time, ampm: p.ampm, date: p.date, year: p.year, hour: p.clock, battery: pc, bars: p.bars, edge: p.edge, panel: p.onPanel,
             who: Dots.plain(p.sender), message: Dots.plain(p.message), more: Math.max(0, p.texts - 1),
             caller: p.caller, plain: Dots.plain(p.caller), number: p.callerNumber.slice(-15),

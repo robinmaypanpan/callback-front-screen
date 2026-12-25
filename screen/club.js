@@ -52,6 +52,7 @@ function front(c, s) {
         K.progress(c, s, x, rail ? 144 : 142, end - x, 3, lime, rail ? "#0a4a60" : "rgba(10,48,72,.25)");
         return;
     }
+    if (s.view === "clock") K.mark(c, s, 28, 5, cool);
     var on = s.view === "power", big = on ? s.battery + "%" : s.time;
     K.numerals(c, big, 64, rail ? 24 : 48, 24, rail ? 32 : 36, 5, W, rail ? null : "#0a5a80");
     if (s.view === "alarm") { K.px(c, K.clip(s.alarm, end - x - 20), x, 126, s.beat ? lime : dark); K.right(c, s.ampm, end, 126, lime); K.rect(c, x, 144, s.beat ? end - x : 0, 3, lime); return; }

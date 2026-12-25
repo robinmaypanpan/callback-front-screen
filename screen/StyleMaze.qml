@@ -17,15 +17,16 @@ Panel {
         visible: !p.hasText
         anchors.fill: parent
         Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 48; width: p.time.length > 4 ? 128 : 112; height: 56; color: p.screenBlue }
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 54; color: "white"; dotW: 3; dotH: 4; text: p.time }
-        DotText { x: 14; y: 91; color: "#f5c000"; text: p.date.slice(4) }
-        DotText { x: 98; y: 91; color: p.lightBlue; text: p.ampm }
+        DotText { id: now; anchors.horizontalCenter: parent.horizontalCenter; y: 54; color: "white"; dotW: 3; dotH: 4; text: p.time }
+        DotText { anchors.left: now.left; anchors.leftMargin: 2; y: 91; color: "#f5c000"; text: p.date.slice(4) }
+        DotText { anchors.right: now.right; anchors.rightMargin: p.alarmSet ? 15 : 3; y: 91; color: p.lightBlue; text: p.ampm }
+        AlarmMark { panel: p; anchors.right: now.right; anchors.rightMargin: 3; y: 91; color: p.lightBlue }
     }
     Item {
         visible: p.hasText
         Rectangle { y: 8; width: 128; height: 24; color: p.screenBlue }
-        DotText { x: 4; y: 12; color: "white"; dotW: 2; text: p.time }
-        DotText { x: 124 - width; y: 20; color: p.lightBlue; text: p.ampm }
+        DotText { id: small; x: 4; y: 12; color: "white"; dotW: 2; text: p.time }
+        DotText { anchors.left: small.right; anchors.leftMargin: 4; y: 19; color: p.lightBlue; text: p.ampm }
         Rectangle { y: 40; width: 128; height: 104; color: p.screenBlue }
         DotText { x: 4; y: 46; color: "#f5c000"; text: Dots.plain(p.sender).slice(0, p.texts > 1 ? 11 : 15).toUpperCase() }
         DotText { visible: p.texts > 1; x: 125 - width; y: 46; color: p.lightBlue; text: "+" + (p.texts - 1) }

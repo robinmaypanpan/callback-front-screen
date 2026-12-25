@@ -14,6 +14,7 @@ This app lets you change the front screen on your Commodore Callback 8020 to som
   - **Y2K:** the look of flip phones and the early 2000s
 - Your newest notifications show up on the front screen.
 - Music, podcasts and other audio: the cover, title and artist, drawn to suit each style.
+- The clock shows when an alarm is set
 - Alarms and timers light up the front screen until you stop them
 - A charging screen while the phone is plugged in, and a warning at 15% battery
 - Incoming calls fill the screen, each style in its own way

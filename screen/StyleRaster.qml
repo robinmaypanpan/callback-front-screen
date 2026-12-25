@@ -16,12 +16,13 @@ Panel {
         visible: !p.hasText
         anchors.fill: parent
         DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 56; ramp: p.metal; dotW: 3; dotH: 4; text: p.time }
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 94; color: "#d8d8d8"; text: p.date + (p.ampm ? " " + p.ampm : "") }
+        DotText { id: day; anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: p.alarmSet ? -7 : 0; y: 94; color: "#d8d8d8"; text: p.date + (p.ampm ? " " + p.ampm : "") }
+        AlarmMark { panel: p; anchors.left: day.right; anchors.leftMargin: 5; y: 94; color: "#d8d8d8" }
     }
     Item {
         visible: p.hasText
-        DotText { x: 4; y: 32; ramp: p.metal; dotW: 2; dotH: 2; text: p.time }
-        DotText { x: 122 - width; y: 40; color: "#d8d8d8"; text: p.ampm }
+        DotText { id: small; x: 4; y: 32; ramp: p.metal; dotW: 2; dotH: 2; text: p.time }
+        DotText { anchors.left: small.right; anchors.leftMargin: 4; y: 39; color: "#d8d8d8"; text: p.ampm }
         DotText { x: 4; y: 54; color: "#f5c000"; text: Dots.plain(p.sender).slice(0, p.texts > 1 ? 11 : 14).toUpperCase() }
         DotText { visible: p.texts > 1; x: 123 - width; y: 54; color: "#d8d8d8"; text: "+" + (p.texts - 1) }
         DotText { x: 4; y: 67; color: "white"; text: Dots.wrap(p.message, 15, 6) }

@@ -17,8 +17,9 @@ Panel {
     Item {
         visible: !p.hasText
         anchors.fill: parent
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 40; color: "white"; dotW: 3; dotH: 4; text: p.time }
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 79; color: p.stripes[4]; text: p.ampm }
+        AlarmMark { panel: p; x: 8 + 8 * String(p.battery).length; y: 15 }
+        DotText { id: now; anchors.horizontalCenter: parent.horizontalCenter; y: 40; color: "white"; dotW: 3; dotH: 4; text: p.time }
+        DotText { anchors.right: now.right; anchors.rightMargin: 3; y: 73; color: p.stripes[4]; text: p.ampm }
         DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 98; color: p.stripes[2]; text: p.date }
         DotText { visible: p.cursorOn; anchors.horizontalCenter: parent.horizontalCenter; y: 121; color: p.stripes[3]; text: "INSERT COIN" }
         DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 144; color: "#909090"; text: "CREDIT 00" }

@@ -120,6 +120,7 @@ Rectangle {
             p.length = Qt.binding(function() { return root.player ? root.player.length : 0 })
             p.charging = Qt.binding(function() { return power.value !== "off" && batteryStatus.chargerStatus === BatteryStatus.Connected })
             p.alarm = Qt.binding(function() { return root.alarm })
+            p.alarmSet = Qt.binding(function() { return !!root.ringer && root.ringer.armed })
             p.alarmKind = Qt.binding(function() { return root.ringer ? root.ringer.kind : "clock" })
             p.alarmTitle = Qt.binding(function() { return root.ringer && root.detail !== "hidden" ? root.ringer.title : "" })
             p.arrived = Qt.binding(function() { return arrival.running })
@@ -167,7 +168,7 @@ Rectangle {
     ConfigurationValue { id: state_; key: root.keys + "state" }
     readonly property string report: "style=" + style.value + " panel=" + panel.status + " feed=" + feedLoader.status
                                      + " lit=" + lit + " ringing=" + ringing + " texts=" + (feed ? feed.texts : -1)
-                                     + " alarm=" + ringerLoader.status + "," + alarm + " charger=" + batteryStatus.chargerStatus + " player=" + playerLoader.status + " music=" + (player ? player.active + "," + (player.cover !== "") + "," + player.length : "")
+                                     + " alarm=" + ringerLoader.status + "," + alarm + "," + (ringer ? ringer.armed : "") + " charger=" + batteryStatus.chargerStatus + " player=" + playerLoader.status + " music=" + (player ? player.active + "," + (player.cover !== "") + "," + player.length : "")
     onReportChanged: state_.value = report
     Component.onCompleted: { chargerBefore = charger; state_.value = report }
 }

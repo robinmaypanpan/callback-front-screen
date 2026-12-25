@@ -66,5 +66,5 @@ function front(c, s) {
     var on = s.view === "power";
     K.seg(c, on ? s.battery + "%" : s.time, on ? 34 : 41, 114, !on && s.time.length > 4 ? 9 : 11, 24, 3, INK, GHOST, !on && s.moves && s.tick % 2 === 1);
     K.right(c, on ? s.time : s.ampm, 115, 113, INK); K.right(c, on ? s.ampm : K.short(s.date), 115, 126, INK);
-    if (on) K.mid(c, K.power(s), 64, 141, INK); else { cells(c, s, 144, 10, s.battery / 10); K.right(c, s.battery + "%", 115, 141, INK); }
+    if (on) K.mid(c, K.power(s), 64, 141, INK); else { cells(c, s, 144, s.armed ? 8 : 10, s.battery / (s.armed ? 12.5 : 10)); K.mark(c, s, 72, 141, INK); K.right(c, s.battery + "%", 115, 141, INK); }
 }

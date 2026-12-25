@@ -39,3 +39,19 @@ function wrap(text, cols, lines) {
     }
     return out.join("\n");
 }
+
+// Shown while an alarm is set: a bell in the C64 styles, an alarm clock in the others.
+var MARKS = { clock: ["##.....##", "#.#####.#", ".###.###.", ".###.###.", ".###..##.", ".#######.", "..#####..", ".#.....#."],
+              bell: ["....#....", "...###...", "..#####..", "..#####..", "..#####..", ".#######.", "#########", "...###..."] };
+// Its runs of dots: [x, y, how many].
+function markRuns(kind) {
+    var out = [], art = MARKS[kind];
+    for (var y = 0; y < art.length; ++y)
+        for (var x = 0; x < 9;) {
+            var n = 1;
+            while (x + n < 9 && art[y].charAt(x + n) === art[y].charAt(x)) ++n;
+            if (art[y].charAt(x) === "#") out.push([x, y, n]);
+            x += n;
+        }
+    return out;
+}

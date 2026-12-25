@@ -30,7 +30,8 @@ function front(c, s) {
     if (s.moves) for (i = 0; i < 30; ++i) { var white = r() > 0.5, x = r() * 128, y = top + Math.floor(r() * 6); K.rect(c, x, y, 3 + r() * 14, 1, white ? "rgba(255,255,255,.7)" : "rgba(0,40,120,.4)"); }
     if (s.view === "clock") {
         play(c, "PLAY"); battery(c, 100, 10, s.battery);
-        var long = K.measure(s.time) * 4 > 116; osd(c, s.time, 62, 60, long ? 3 : 4, 6, 0.5); osd(c, s.ampm, 121, 116, 1, 1, 1); osd(c, stamp(s), 7, 144);
+        K.mark(c, s, 85, 10, "#ff2a50"); K.mark(c, s, 87, 10, "#1030ff"); K.mark(c, s, 86, 10, "#ffffff");
+        var long = K.measure(s.time) * 4 > 116; osd(c, s.time, 62, 60, long ? 3 : 4, 6, 0.5); osd(c, s.ampm, 62 + K.measure(s.time) * (long ? 3 : 4) / 2, 108, 1, 1, 1); osd(c, stamp(s), 7, 144);
         return;
     }
     if (s.view === "call") {

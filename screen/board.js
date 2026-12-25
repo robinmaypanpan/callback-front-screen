@@ -54,6 +54,7 @@ function front(c, s) {
     else if (music) {
         K.name(c, K.plain(s.song).toUpperCase(), 16, 38, 98, 35, RED, 0, [[2, 2]]); K.px(c, K.clip(s.artist, 70), 16, 60, SOFT); K.right(c, s.played, 112, 60, SOFT); K.progress(c, s, 16, 71, 96, 3, RED, GHOST);
     } else {
+        if (s.view === "clock") K.mark(c, s, 60, 8, W);
         K.seg(c, power ? s.battery + "%" : s.time, 64, 25, s.time.length > 4 && !power ? 17 : 18, 33, 4, RED, GHOST);
         if (alarm) K.mid(c, K.clip(s.alarm, 98), 64, 65, s.beat ? W : RED); else { K.px(c, power ? K.power(s) : s.date, 16, 65, SOFT); K.right(c, power ? s.low ? "" : s.time : s.ampm, 112, 65, SOFT); }
     }

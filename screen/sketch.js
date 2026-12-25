@@ -320,3 +320,10 @@ function little(ctx, text, x, y, color, back, t) { var w = text.length > 4 ? 14 
 // "DEC 23", without the day of the week.
 function short(date) { return date.split(" ").slice(1).join(" "); }
 function plain(text) { return Dots.plain(text); }
+// The alarm clock shown while an alarm is set, if one is.
+function mark(ctx, s, x, y, color) {
+    if (!s.armed) return;
+    var all = Dots.markRuns("clock");
+    ctx.fillStyle = color;
+    for (var i = 0; i < all.length; ++i) ctx.fillRect(x + all[i][0], y + all[i][1], all[i][2], 1);
+}

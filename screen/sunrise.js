@@ -140,7 +140,9 @@ function front(c, s) {
     } else {
         var on = s.view === "power";
         K.bars(c, s, 5, 5, W, "#666677"); K.right(c, on ? K.clock(s) : s.battery + "%", 123, 5, W);
+        if (!on) K.mark(c, s, 28, 5, W);
         steel(c, on ? s.battery + "%" : s.time, 60);
-        pill(c, on ? K.power(s) : (s.ampm ? s.ampm + "  " : "") + K.short(s.date), 99);
+        if (!on) K.right(c, s.ampm, 64 + K.width(s.time, s.time.length > 4 ? 21 : 25, s.time.length > 4 ? 6 : 7, 3) / 2, 98, W);
+        pill(c, on ? K.power(s) : K.short(s.date), !on && s.ampm ? 111 : 99);
     }
 }

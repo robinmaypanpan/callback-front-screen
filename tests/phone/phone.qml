@@ -75,7 +75,19 @@ Item {
         conf("messages", "full"); conf("charging", "on"); battery.chargePercentage = 62
         clock.answers = { get_attributes_by_cookie: { type: "clock", TITLE: "Gym" } }
         clock.alarm_triggers_changed({ 7: soon + 3600 })
+        check("an alarm is set", panel.alarmSet, true)
+        conf("alarms", "off")
+        check("set, but alarms hidden", panel.alarmSet, false)
+        conf("alarms", "on"); ring = root.ringer
+        clock = has(ring, function(o) { return o.answers !== undefined })
+        clock.answers = { get_attributes_by_cookie: { type: "countdown" } }
+        clock.alarm_triggers_changed({ 9: soon + 600 })
+        check("only a timer", panel.alarmSet, false)
+        clock.answers = { get_attributes_by_cookie: { type: "clock", TITLE: "Gym" } }
+        clock.alarm_triggers_changed({ 7: soon + 3600, 9: soon + 600 })
+        check("a timer and an alarm", panel.alarmSet, true)
         clock.alarm_triggers_changed({})
+        check("none left", panel.alarmSet, false)
         layer.window = t
         check("an alarm switched off early, some other window", [shown(), ring.ringing], ["clock", false])
         layer.window = null

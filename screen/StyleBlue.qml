@@ -28,20 +28,24 @@ Panel {
     Rectangle { width: 128; height: 14; color: p.lightBlue }
     DotText { x: 4; y: 3; color: p.screenBlue; text: p.date.slice(4) }
     Signal { x: 76; y: 3; bars: p.bars; color: p.screenBlue }
+    AlarmMark { panel: p; visible: p.alarmSet && !p.hasText; x: 62; y: 3; color: p.screenBlue }
     DotText { x: 125 - width; y: 3; color: p.screenBlue; text: p.battery + "%" }
 
     // Clock
     DotText {
+        id: now
         visible: !p.hasText
         anchors.horizontalCenter: parent.horizontalCenter; y: 38; color: p.ink; dotW: 3; dotH: 6; text: p.time
     }
     DotText {
+        id: small
         visible: p.hasText
         anchors.horizontalCenter: parent.horizontalCenter; y: 20; color: p.ink; dotW: 2; dotH: 3; text: p.time
     }
     Stripes { y: p.hasText ? 48 : 101; width: 128; thick: p.hasText ? 1 : 2; gap: p.hasText ? 0 : 1; colors: p.stripes; shift: p.shift }
 
-    DotText { x: p.hasText ? 109 : 108; y: p.hasText ? 36 : 130; color: p.lightBlue; text: p.ampm }
+    DotText { visible: !p.hasText; anchors.right: now.right; anchors.rightMargin: 3; y: 90; color: p.lightBlue; text: p.ampm }
+    DotText { visible: p.hasText; anchors.left: small.right; anchors.leftMargin: 4; y: 34; color: p.lightBlue; text: p.ampm }
 
     // Nothing waiting
     Item {

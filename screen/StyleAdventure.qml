@@ -21,9 +21,10 @@ Panel {
         visible: !p.hasText
         anchors.fill: parent
         DotText { x: 4; y: 19; color: p.green; lineGap: 3; text: Dots.wrap(p.room.text + " A clock here reads:", 15, 4) }
-        DotText { anchors.horizontalCenter: parent.horizontalCenter; y: 69; color: p.bright; dotW: 3; dotH: 4; text: p.time }
-        DotText { x: 124 - width; y: 105; color: p.bright; text: p.ampm }
+        DotText { id: now; anchors.horizontalCenter: parent.horizontalCenter; y: 69; color: p.bright; dotW: 3; dotH: 4; text: p.time }
+        DotText { anchors.right: now.right; anchors.rightMargin: 3; y: 101; color: p.bright; text: p.ampm }
         DotText { x: 4; y: 120; color: p.green; text: "It is " + p.date.slice(4) + "." }
+        DotText { visible: p.alarmSet; x: 4; y: 131; color: p.bright; text: "An alarm is set" }
     }
     Item {
         visible: p.hasText

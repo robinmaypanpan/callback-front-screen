@@ -14,9 +14,10 @@ Panel {
     DotText { x: 8; y: 41; color: p.lightBlue; text: "READY." }
     Item {
         visible: !p.hasText
+        AlarmMark { panel: p; x: 111; y: 25; color: p.lightBlue }
         DotText { x: 8; y: 51; color: p.lightBlue; text: "PRINT TI$" }
-        DotText { x: 12; y: 67; color: "white"; dotW: 2; dotH: 4; text: p.time }
-        DotText { x: 98; y: 91; color: p.lightBlue; text: p.ampm }
+        DotText { id: now; x: 12; y: 67; color: "white"; dotW: 2; dotH: 4; text: p.time }
+        DotText { anchors.left: now.right; anchors.leftMargin: 4; y: 88; color: p.lightBlue; text: p.ampm }
         DotText { x: 8; y: 108; color: p.lightBlue; text: p.date }
         DotText { x: 8; y: 124; color: p.lightBlue; text: "READY." }
         Rectangle { x: 8; y: 134; width: 8; height: 8; color: p.lightBlue; visible: p.cursorOn }
